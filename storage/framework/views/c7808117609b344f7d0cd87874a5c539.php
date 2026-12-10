@@ -1,0 +1,1 @@
+<?php echo $__env->make('chatbot.widget', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH C:\xampp\htdocs\pasada_db\storage\framework/views/c9a59348fba899490ae7db59111d593b.blade.php ENDPATH**/ ?>

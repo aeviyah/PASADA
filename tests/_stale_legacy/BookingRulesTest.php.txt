@@ -1,0 +1,92 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Enums\TicketStatus;
+use App\Models\{QrTicket, Trip};
+use App\Services\{BoardingService, BookingService, PaymentService};
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Validation\ValidationException;
+use Tests\Support\BuildsFixtures;
+use Tests\TestCase;
+
+class BookingRulesTest extends TestCase
+{
+    use BuildsFixtures, RefreshDatabase;
+
+    public function test_capacity_can_never_be_exceeded(): void
+    {
+        $w = $this->world(3);
+        $p = $this->role('passenger');
+        $s = $w['stations'];
+        app(BookingService::class)->create($p, $w['trip'], $s[0]->id, $s[3]->id, ['A One', 'B Two']);
+        $this->expectException(ValidationException::class);
+        app(BookingService::class)->create($p, $w['trip'], $s[0]->id, $s[3]->id, ['C Three', 'D Four']);
+    }
+
+    public function test_destination_must_come_after_origin(): void
+    {
+        $w = $this->world();
+        $this->expectException(ValidationException::class);
+        app(BookingService::class)->create($this->role('passenger'), $w['trip'], $w['stations'][2]->id, $w['stations'][1]->id, ['A One']);
+    }
+
+    public function test_fare_is_a_snapshot(): void
+    {
+        $w = $this->world();
+        $s = $w['stations'];
+        $b = app(BookingService::class)->create($this->role('passenger'), $w['trip'], $s[0]->id, $s[2]->id, ['A One']);
+        $this->assertEquals(40.00, (float) $b->fare_per_rider); // 20 base + 2 stops x 10
+        \App\Models\Setting::put('base_fare', 999);
+        $this->assertEquals(40.00, (float) $b->fresh()->fare_per_rider);
+    }
+
+    public function test_cancel_revokes_qr(): void
+    {
+        $w = $this->world();
+        $s = $w['stations'];
+        $b = app(BookingService::class)->create($this->role('passenger'), $w['trip'], $s[0]->id, $s[1]->id, ['A One']);
+        app(BookingService::class)->cancel($b, 'changed plans');
+        $this->assertSame(TicketStatus::Cancelled, QrTicket::first()->status);
+    }
+
+    public function test_qr_is_single_use_and_alight_needs_boarding(): void
+    {
+        $w = $this->world();
+        $s = $w['stations'];
+        $b = app(BookingService::class)->create($this->role('passenger'), $w['trip'], $s[0]->id, $s[1]->id, ['A One']);
+        app(PaymentService::class)->record($b, 'cash');
+        $w['trip']->update(['status' => 'ready']);
+        $trip = Trip::find($w['trip']->id);
+        $token = $b->riders()->first()->ticket->token();
+
+        try {
+            app(BoardingService::class)->alight($token, $trip, $w['driver']->id);
+            $this->fail('alighting before boarding must be rejected');
+        } catch (ValidationException) {
+        }
+        app(BoardingService::class)->board($token, $trip, $w['driver']->id);
+        $this->expectException(ValidationException::class);
+        app(BoardingService::class)->board($token, $trip, $w['driver']->id); // duplicate boarding
+    }
+
+    public function test_receipt_only_after_payment_and_no_double_payment(): void
+    {
+        $w = $this->world();
+        $s = $w['stations'];
+        $b = app(BookingService::class)->create($this->role('passenger'), $w['trip'], $s[0]->id, $s[1]->id, ['A One']);
+        $this->assertDatabaseCount('receipts', 0);
+        app(PaymentService::class)->record($b, 'cash');
+        $this->assertDatabaseCount('receipts', 1);
+        $this->expectException(ValidationException::class);
+        app(PaymentService::class)->record($b, 'cash');
+    }
+
+    public function test_driver_overlap_is_blocked(): void
+    {
+        $w = $this->world();
+        $this->expectException(ValidationException::class);
+        Trip::create(['trip_code' => 'TRP-X'.uniqid(), 'route_id' => $w['trip']->route_id, 'trolley_id' => $w['trip']->trolley_id, 'driver_id' => $w['driver']->id,
+            'departure_at' => now()->addDay()->addMinutes(10), 'arrival_at' => now()->addDay()->addHours(2), 'status' => 'scheduled']);
+    }
+}

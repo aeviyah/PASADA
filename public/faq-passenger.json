@@ -1,0 +1,8 @@
+[
+  {"keywords":"book,booking,reserve,mag-book,paano magbook","body":"Open Available Trips, choose a departure, select your boarding and destination stations, add each rider, and confirm. The fare is shown before booking."},
+  {"keywords":"fare,pamasahe,price,magkano","body":"The exact fare is calculated from the selected route and station pair. Review the fare shown on the booking card before confirming."},
+  {"keywords":"qr,ticket,scan","body":"Open Tickets in your passenger portal and show the individual QR ticket to the driver when boarding. Each rider has a separate ticket. Cancelled tickets cannot be used."},
+  {"keywords":"cancel,cancellation,kansel","body":"Open My Bookings and use Cancel when the booking is eligible. Cancellation rules and cut-off times are enforced by the system. For a paid booking, contact the station office."},
+  {"keywords":"track,tracking,checkpoint,where is my trip","body":"Open Tracking to see the latest driver-reported checkpoint and trip progress. The displayed position is not GPS."},
+  {"keywords":"receipt,payment,bayad","body":"A receipt becomes available after a successful payment. Open your receipts or booking details in the passenger portal."}
+]

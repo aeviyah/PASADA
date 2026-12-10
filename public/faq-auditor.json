@@ -1,0 +1,6 @@
+[
+  {"keywords":"audit,activity log,login history","body":"Open the read-only Audit Trail and Login History resources to review recorded activity. Auditor accounts cannot create, edit or delete records."},
+  {"keywords":"export,pdf,word,excel,print","body":"Use available print and export actions to generate PDF, Word or Excel reports. Export permissions and visible record scope still apply."},
+  {"keywords":"booking,passenger,trip","body":"Use the admin panel's read-only resources to search and review bookings, passengers and trips. Do not attempt to alter operational records."},
+  {"keywords":"collections,payout,finance","body":"Financial records are available for review where your account has permission. Only administrators can process payouts or change financial settings."}
+]

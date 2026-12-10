@@ -1,0 +1,8 @@
+[
+  {"keywords":"collections,revenue,sales,daily report","body":"Open Finance and Reports to review recorded payments and generate the daily collection report. Totals are calculated from payment records."},
+  {"keywords":"payout,driver earning","body":"Open Driver Earnings to review pending earnings. Use the payout action only after checking the driver and amount; payouts are recorded once."},
+  {"keywords":"skit appearance,customizer,approval","body":"Open Skit Appearances to compare submitted versions, approve or reject with a reason, and revert to an earlier approved appearance."},
+  {"keywords":"incident,maintenance","body":"Review incidents under Operations and maintenance records under Fleet. Update incident status with the appropriate action."},
+  {"keywords":"export,pdf,word,excel","body":"Use the Print / Export menu where available to generate PDF, Word or Excel files. Check that filters and permissions are correct before sharing."},
+  {"keywords":"notification,preferences","body":"Open Notification Preferences to choose which event types are delivered in-app or by email. Only the owning user can see their notifications."}
+]

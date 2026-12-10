@@ -1,0 +1,24 @@
+PASADA MERGED PACKAGE REPORT
+============================
+
+Inputs:
+1. pasadaZ.zip — full PASADA Laravel project.
+2. PASADA-RedBlack-EBarangay-UIUX-Integrated(1).zip — PASADA Red/Black UI/UX overlay.
+
+Merge:
+- Used pasadaZ.zip as the source of truth for Laravel application logic, routes, models, migrations, services, portals and admin resources.
+- Copied all 28 overlay files into their matching project paths.
+- Retained pre-integration versions of overwritten files in _pre_integration_backup/.
+- E-Barangay business logic/data was not imported; only the adapted PASADA visual/interaction overlay was used.
+- Added README-SETUP-WINDOWS.md with extraction, XAMPP, database, Composer, npm and run instructions.
+- Excluded .env, vendor/ and node_modules/ from the distributable ZIP. These are recreated locally; .env must be generated from .env.example.
+
+Checks:
+- 492 PHP files passed `php -l`.
+- `php artisan route:list --except-vendor` completed successfully.
+- `npm run build` could not be validated in this Linux environment because the packaged node_modules Vite executable returned Permission denied. On Windows, run `npm install` then `npm run build`.
+
+Not yet verified:
+- Full Windows/XAMPP browser runtime.
+- Database migration/seed execution against the user's local MySQL.
+- Full end-to-end acceptance of every PDF feature.

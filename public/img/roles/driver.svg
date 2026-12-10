@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-labelledby="title desc">
+<title>Driver chibi</title><desc>Transportation driver character</desc>
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#547FAF"/><stop offset="1" stop-color="#294B75"/></linearGradient>
+ <linearGradient id="shirt" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#466F9C"/><stop offset="1" stop-color="#203F63"/></linearGradient>
+</defs>
+<circle cx="80" cy="80" r="75" fill="url(#bg)" opacity=".2"/>
+<ellipse cx="80" cy="143" rx="43" ry="8" fill="#16283d" opacity=".12"/>
+<!-- body -->
+<path d="M42 139c2-27 13-42 38-42s36 15 38 42" fill="url(#shirt)" stroke="#29445f" stroke-width="2.5"/>
+<path d="M66 100l14 17 14-17" fill="#f8fbff" opacity=".9"/>
+<!-- ears and face -->
+<ellipse cx="47" cy="67" rx="9" ry="13" fill="#f0bd98"/><ellipse cx="113" cy="67" rx="9" ry="13" fill="#f0bd98"/>
+<ellipse cx="80" cy="65" rx="34" ry="40" fill="#ffd6b8" stroke="#9b654e" stroke-width="2"/>
+<!-- hair -->
+<path d="M45 64c-3-27 11-43 35-43s38 16 35 43l-7-10-7-16q-21 10-42 0l-8 16z" fill="#35465d" stroke="#26384f" stroke-width="2.5"/><path d="M39 45q41-29 82 0l-3 9H42z" fill="#547fa7" stroke="#294b75" stroke-width="2.5"/><path d="M39 48h82" stroke="#dce8f5" stroke-width="3"/>
+<!-- eyes -->
+<ellipse cx="67" cy="69" rx="4.2" ry="6" fill="#26364b"/><ellipse cx="93" cy="69" rx="4.2" ry="6" fill="#26364b"/>
+<circle cx="68.5" cy="67" r="1.5" fill="#fff"/><circle cx="94.5" cy="67" r="1.5" fill="#fff"/>
+<path d="M75 85q5 5 10 0" fill="none" stroke="#b65f62" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="58" cy="82" r="5" fill="#ee9a96" opacity=".42"/><circle cx="102" cy="82" r="5" fill="#ee9a96" opacity=".42"/>
+<path d="M49 57h62" stroke="#294b75" stroke-width="3" stroke-linecap="round"/><path d="M51 51h58l-5-10H56z" fill="#547fa7" stroke="#294b75" stroke-width="2.5"/><path d="M61 110l19 12 19-12" fill="none" stroke="#dce8f5" stroke-width="3"/>
+</svg>

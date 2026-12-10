@@ -1,0 +1,38 @@
+<?php
+
+use App\Models\Booking;
+use App\Models\DriverEarning;
+use App\Models\DriverProfile;
+use App\Models\PassengerProfile;
+use App\Models\Trip;
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+
+uses(RefreshDatabase::class);
+
+it('does not allow a passenger to view another passenger booking', function () {
+    $owner = User::factory()->create(['role' => 'passenger']);
+    $other = User::factory()->create(['role' => 'passenger']);
+    $profile = $owner->passengerProfile;
+    $booking = new Booking(['reference' => 'BKG-20261206-0001', 'passenger_id' => $profile->id]);
+    $booking->setRelation('passenger', $profile);
+
+    expect($other->can('view', $booking))->toBeFalse();
+});
+
+it('does not allow a driver to view another drivers earning', function () {
+    $owner = User::factory()->create(['role' => 'driver']);
+    $other = User::factory()->create(['role' => 'driver']);
+    $profile = $owner->driverProfile;
+    $earning = new DriverEarning(['driver_id' => $profile->id]);
+    $earning->setRelation('driver', $profile);
+
+    expect($other->can('view', $earning))->toBeFalse();
+});
+
+it('supports the role helper used by policies and the local assistant', function () {
+    $driver = User::factory()->create(['role' => 'driver']);
+    expect($driver->hasRole('driver'))->toBeTrue()
+        ->and($driver->hasAnyRole(['admin', 'driver']))->toBeTrue()
+        ->and($driver->hasRole('admin'))->toBeFalse();
+});

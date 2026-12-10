@@ -1,0 +1,9 @@
+[
+  {"keywords":"manifest,riders,passengers","body":"Open Manifest from My Trips to see the riders assigned to your trip and their boarding status. Only your assigned trips are shown."},
+  {"keywords":"board,boarding,qr,scan,ticket","body":"Open Scan / Board / Alight, select your assigned trip and current station, then scan or enter the rider's ticket. A ticket can only be used once."},
+  {"keywords":"alight,alighting","body":"Select the trip and station, scan or enter the rider's ticket, then choose Alight. The system checks that the rider boarded first."},
+  {"keywords":"checkpoint,tracking","body":"While the trip is running, post the station reached from My Trips. Passenger tracking shows the last driver-reported checkpoint and timestamp, not GPS."},
+  {"keywords":"offline,internet,connection,sync","body":"Open Driver Offline Operations while connected so your assigned manifest is loaded. Actions recorded there are queued and retried when the connection returns. Payments and payouts are unavailable offline."},
+  {"keywords":"attendance,time in,time out","body":"Open My Attendance and use Time in at the start of duty and Time out when finished."},
+  {"keywords":"earning,payout,sahod","body":"Open Earnings to view your own trip-based earnings and payout status. Contact the admin for a correction; financial records are not deleted."}
+]

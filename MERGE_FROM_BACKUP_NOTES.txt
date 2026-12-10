@@ -1,0 +1,20 @@
+PASADA CONSOLIDATED PACKAGE
+==========================
+
+This ZIP is based on PASADA_Final_Repair and has been checked against pasada-backup.
+
+Merge decision:
+- The repaired project is the source of truth.
+- The backup contains no unique non-generated application files missing from the repaired project.
+- Four overlapping files differ. The repaired versions were kept because they contain the intended final muted-blue UI polish, safer writable-directory creation for Laravel/Blade, and the repaired portal role artwork.
+- The backup's .env file was NOT copied because it may contain local database credentials and machine-specific settings.
+- Runtime cache, compiled Blade views, sessions, and logs were not copied. Laravel recreates these.
+- The backup's node_modules folder was not copied. Run npm install if frontend dependencies are needed.
+
+Database:
+- The project includes Laravel migrations and seeders under database/.
+- Creating a fresh database is separate from extracting this ZIP.
+- Configure DB_DATABASE in your local .env, then inspect migration status before running migrations.
+- Do not run migrate:fresh or db:wipe unless you intentionally want all tables/data deleted.
+
+Start with README-SETUP-WINDOWS.md. Keep your old ZIPs until this consolidated project runs successfully.

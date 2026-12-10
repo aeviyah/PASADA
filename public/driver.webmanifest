@@ -1,0 +1,9 @@
+{
+    "name": "PASADA Driver",
+    "short_name": "PASADA",
+    "start_url": "/driver-offline",
+    "display": "standalone",
+    "background_color": "#0B0B0D",
+    "theme_color": "#0B0B0D",
+    "icons": [{ "src": "/img/pasada.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

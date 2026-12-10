@@ -1,0 +1,63 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Services\InsightsService;
+use App\Services\NotificationService;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use PragmaRX\Google2FA\Google2FA;
+use Tests\Support\BuildsFixtures;
+use Tests\TestCase;
+
+class SecurityFeaturesTest extends TestCase
+{
+    use BuildsFixtures, RefreshDatabase;
+
+    public function test_admin_is_redirected_to_two_factor_until_verified(): void
+    {
+        $admin = $this->role('admin');
+        $this->actingAs($admin)->get('/admin')->assertRedirect(route('two-factor'));
+        $this->actingAs($admin)->get('/two-factor')->assertOk();
+        $secret = $admin->fresh()->two_factor_secret;
+        $this->actingAs($admin)->post('/two-factor', ['code' => (new Google2FA())->getCurrentOtp($secret)])->assertRedirect();
+        $this->assertNotNull($admin->fresh()->two_factor_confirmed_at);
+    }
+
+    public function test_wrong_two_factor_code_is_rejected(): void
+    {
+        $admin = $this->role('admin');
+        $this->actingAs($admin)->get('/two-factor');
+        $this->actingAs($admin)->post('/two-factor', ['code' => '000000'])->assertSessionHasErrors('code');
+    }
+
+    public function test_notification_preferences_are_honored(): void
+    {
+        $u = $this->role('passenger');
+        \DB::table('notification_preferences')->insert(['user_id' => $u->id, 'event' => 'booking_created', 'in_app' => 0, 'email' => 0]);
+        NotificationService::send($u, 'booking_created', 'x');
+        $this->assertCount(0, $u->fresh()->notifications);
+        NotificationService::send($u, 'payment_recorded', 'y');
+        $this->assertCount(1, $u->fresh()->notifications);
+    }
+
+    public function test_insights_run_on_empty_data(): void
+    {
+        $this->assertNotEmpty(app(InsightsService::class)->generate());
+    }
+
+    public function test_driver_cannot_use_another_drivers_trip_in_sync(): void
+    {
+        $w = $this->world();
+        $other = $this->role('driver');
+        $this->actingAs($other)->postJson('/offline/sync', ['actions' => [['key' => 'k1', 'type' => 'checkpoint', 'trip_id' => $w['trip']->id, 'station_id' => $w['stations'][0]->id]]])
+            ->assertOk()->assertJsonPath('results.k1', fn ($v) => str_starts_with($v, 'rejected'));
+    }
+
+    public function test_offline_sync_is_idempotent(): void
+    {
+        $w = $this->world();
+        $a = ['actions' => [['key' => 'dup-1', 'type' => 'checkpoint', 'trip_id' => $w['trip']->id, 'station_id' => $w['stations'][0]->id]]];
+        $this->actingAs($w['driver'])->postJson('/offline/sync', $a)->assertOk();
+        $this->actingAs($w['driver'])->postJson('/offline/sync', $a)->assertJsonPath('results.dup-1', 'duplicate');
+    }
+}

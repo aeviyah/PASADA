@@ -1,0 +1,55 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Services\{BookingService, PaymentService};
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Support\BuildsFixtures;
+use Tests\TestCase;
+
+class AccessAndPrivacyTest extends TestCase
+{
+    use BuildsFixtures, RefreshDatabase;
+
+    public function test_passenger_cannot_print_another_passengers_ticket(): void
+    {
+        $w = $this->world();
+        $s = $w['stations'];
+        $a = $this->role('passenger');
+        $b = app(BookingService::class)->create($a, $w['trip'], $s[0]->id, $s[1]->id, ['A One']);
+        $this->actingAs($this->role('passenger'))->get(route('print', ['ticket', $b->id, 'pdf']))->assertForbidden();
+    }
+
+    public function test_wrong_role_cannot_enter_admin_panel(): void
+    {
+        $this->actingAs($this->role('passenger'))->get('/admin')->assertForbidden();
+    }
+
+    public function test_public_track_exposes_no_personal_data(): void
+    {
+        $w = $this->world();
+        $s = $w['stations'];
+        $p = $this->role('passenger');
+        $b = app(BookingService::class)->create($p, $w['trip'], $s[0]->id, $s[1]->id, ['Secret Rider']);
+        $res = $this->get('/track?ref='.$b->booking_code)->assertOk();
+        $res->assertDontSee('Secret Rider')->assertDontSee($p->email)->assertDontSee('₱');
+    }
+
+    public function test_chatbot_hides_admin_topics_from_passengers(): void
+    {
+        $this->actingAs($this->role('passenger'))->postJson('/chatbot/message', ['message' => 'show collection revenue'])
+            ->assertOk()->assertJsonPath('answer', fn ($a) => str_contains($a, 'administrators only'));
+    }
+
+    public function test_notifications_belong_to_owner_only(): void
+    {
+        $a = $this->role('passenger');
+        $b = $this->role('passenger');
+        $a->notify(new class extends \Illuminate\Notifications\Notification {
+            public function via($n) { return ['database']; }
+            public function toArray($n) { return ['m' => 'x']; }
+        });
+        $this->assertCount(1, $a->notifications);
+        $this->assertCount(0, $b->notifications);
+    }
+}
