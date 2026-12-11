@@ -38,8 +38,8 @@ class CollectionsChart extends ChartWidget
             'datasets' => [[
                 'label' => 'Collected',
                 'data' => $dates->map(fn ($d) => (float) ($totals[$d->toDateString()] ?? 0))->all(),
-                'borderColor' => '#4FA36B', 'fill' => true, 'tension' => .35,
-                'backgroundColor' => 'rgba(79,163,107,.25)',
+                'borderColor' => '#416B98', 'fill' => true, 'tension' => .35,
+                'backgroundColor' => 'rgba(65,107,152,.16)',
             ]],
             'labels' => $dates->map(fn ($d) => $d->format('M d'))->all(),
         ];

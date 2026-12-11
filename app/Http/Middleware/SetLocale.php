@@ -4,6 +4,7 @@ namespace App\Http\Middleware;
 
 use Closure;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 
 /** English or Filipino, from the session first, then the signed-in user's saved choice. */
 class SetLocale
@@ -12,8 +13,11 @@ class SetLocale
 
     public function handle(Request $request, Closure $next)
     {
-        $locale = $request->session()->get('locale') ?? $request->user()?->locale ?? 'en';
-        app()->setLocale(in_array($locale, self::LOCALES, true) ? $locale : 'en');
+        $preferred = $request->session()->get('locale') ?? $request->user()?->locale ?? 'en';
+        $locale = in_array($preferred, self::LOCALES, true) ? $preferred : 'en';
+
+        app()->setLocale($locale);
+        Carbon::setLocale($locale);
 
         return $next($request);
     }

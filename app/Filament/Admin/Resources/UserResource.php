@@ -26,13 +26,16 @@ class UserResource extends AdminResource
     public static function form(Form $form): Form
     {
         return $form->schema([
-            Forms\Components\TextInput::make('name')->required()->maxLength(120)->regex(Rules::NAME)->live(onBlur: true),
-            Forms\Components\TextInput::make('email')->email()->required()->unique(ignoreRecord: true),
-            Forms\Components\TextInput::make('phone')->tel()->regex(Rules::PHONE)->maxLength(13)->placeholder('09XXXXXXXXX'),
+            Forms\Components\TextInput::make('name')->required()->maxLength(120)->regex(Rules::NAME)->validationMessages(['regex' => 'Use letters, spaces, hyphens, or apostrophes only.'])->live(onBlur: true),
+            Forms\Components\TextInput::make('email')->email()->required()->maxLength(255)->unique(ignoreRecord: true),
+            Forms\Components\TextInput::make('phone')->tel()->regex(Rules::PHONE)->maxLength(13)->placeholder('09XXXXXXXXX')->validationMessages(['regex' => 'Enter a valid PH mobile number, such as 09123456789 or +639123456789.']),
             Forms\Components\TextInput::make('password')->password()->revealable()
                 ->rule(Password::min(12)->mixedCase()->numbers()->uncompromised())
                 ->required(fn (string $operation) => $operation === 'create')
-                ->dehydrated(fn ($state) => filled($state)),
+                ->dehydrated(fn ($state) => filled($state))
+                ->helperText(fn (string $operation) => $operation === 'create'
+                    ? 'Use at least 12 characters with uppercase, lowercase, and a number; avoid passwords in known data breaches.'
+                    : 'Leave blank to keep the current password. A new password needs at least 12 characters, uppercase, lowercase, and a number.'),
             Forms\Components\Select::make('role')->options(UserRole::class)->required()
                 ->disabled(fn (?User $record) => (bool) $record?->is(auth()->user())),
             Forms\Components\Toggle::make('is_active')->default(true)

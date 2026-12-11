@@ -1,8 +1,8 @@
 <x-filament-widgets::widget>
     <x-filament::section heading="Rail Depot">
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px">
+        <div class="depot-widget-grid">
             @forelse($trolleys as $trolley)
-                <div class="psd-turn" tabindex="0">
+                <div class="psd-turn depot-widget-card" tabindex="0">
                     <x-pasada.skit :config="$trolley->liveAppearance?->config ?? []"
                         :running="$trolley->status->value === 'in_service'"
                         :lights="in_array($trolley->status->value, ['active', 'in_service'])"

@@ -41,7 +41,7 @@
 .psd-skit:not(.is-lit) .psd-lamp { opacity: .2; }
 .psd-turn:hover .psd-skit, .psd-turn:focus-within .psd-skit { transform: perspective(700px) rotateY(18deg) scale(1.04); }
 .psd-skit { transition: transform .4s; }
-.psd-paused *, .psd-paused *::before { animation-play-state: paused !important; }
+.psd-paused *, .psd-paused *::before, .psd-paused *::after { animation-play-state: paused !important; }
 
 @keyframes psd-bob { 50% { transform: translateY(-3px); } }
 @keyframes psd-spin { to { transform: rotate(360deg); } }

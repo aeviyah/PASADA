@@ -1,17 +1,32 @@
 <x-filament-panels::page>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px">
-        <x-filament::section heading="Trips today"><strong style="font-size:2rem">{{ $today }}</strong></x-filament::section>
-        <x-filament::section heading="Trips completed"><strong style="font-size:2rem">{{ $completed }}</strong></x-filament::section>
-        <x-filament::section heading="Unpaid earnings"><strong style="font-size:2rem">₱{{ number_format($unpaid, 2) }}</strong></x-filament::section>
+    <div class="pasada-driver-dashboard">
+        <section class="driver-next-trip">
+            <div class="driver-next-copy">
+                <span class="driver-overline">Next assignment</span>
+                <h2>{{ $next ? $next->route->name : 'You are all caught up' }}</h2>
+                @if($next)
+                    <p>{{ $next->reference }} <span aria-hidden="true">·</span> {{ $next->departs_at->format('M d, g:i A') }}</p>
+                    <span class="driver-trip-status">{{ $next->status->getLabel() }}</span>
+                @else
+                    <p>No upcoming trip is assigned right now.</p>
+                @endif
+            </div>
+            @if($next)
+                <div class="driver-next-actions">
+                    <x-filament::button tag="a" size="xl" :href="\App\Filament\Driver\Pages\Manifest::getUrl(['trip' => $next->id])">Scan and board</x-filament::button>
+                    <x-filament::button tag="a" size="xl" color="gray" :href="\App\Filament\Driver\Resources\MyTripResource::getUrl()">Trip controls</x-filament::button>
+                </div>
+            @endif
+        </section>
+
+        <div class="driver-kpi-grid">
+            <article class="driver-kpi-card"><span>Trips today</span><strong>{{ $today }}</strong></article>
+            <article class="driver-kpi-card"><span>Trips completed</span><strong>{{ $completed }}</strong></article>
+            <article class="driver-kpi-card"><span>Unpaid earnings</span><strong>₱{{ number_format($unpaid, 2) }}</strong></article>
+        </div>
+
+        <section class="driver-map-panel">
+            <x-pasada.route-map :trips="$mapTrips" title="My route map" description="Your assigned routes and latest reported checkpoint" />
+        </section>
     </div>
-    <x-pasada.route-map :trips="$mapTrips" title="My route map" description="Your assigned routes and latest reported checkpoint" />
-    <x-filament::section heading="Next trip">
-        @if($next)
-            <p>{{ $next->reference }} &middot; {{ $next->route->name }} &middot; {{ $next->departs_at->format('M d, g:i A') }} &middot; {{ $next->status->getLabel() }}</p>
-            <x-filament::button tag="a" size="xl" :href="\App\Filament\Driver\Pages\Manifest::getUrl(['trip' => $next->id])">Scan and board</x-filament::button>
-            <x-filament::button tag="a" size="xl" color="gray" :href="\App\Filament\Driver\Resources\MyTripResource::getUrl()">Trip controls</x-filament::button>
-        @else
-            <p>No upcoming trip assigned.</p>
-        @endif
-    </x-filament::section>
 </x-filament-panels::page>

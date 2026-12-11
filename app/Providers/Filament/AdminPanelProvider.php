@@ -17,6 +17,12 @@ class AdminPanelProvider extends PanelProvider
             ->discoverWidgets(in: app_path('Filament/Admin/Widgets'), for: 'App\\Filament\\Admin\\Widgets')
             ->discoverPages(in: app_path('Filament/Admin/Pages'), for: 'App\\Filament\\Admin\\Pages')
             ->pages([Dashboard::class])
-            ->widgets([\App\Filament\Admin\Widgets\LiveRouteMap::class]);
+            ->widgets([
+                \App\Filament\Admin\Widgets\OperationalStats::class,
+                \App\Filament\Admin\Widgets\LiveRouteMap::class,
+                \App\Filament\Admin\Widgets\CollectionsChart::class,
+                \App\Filament\Admin\Widgets\RouteDistributionChart::class,
+                \App\Filament\Admin\Widgets\LatestBookings::class,
+            ]);
     }
 }

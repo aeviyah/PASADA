@@ -4,11 +4,16 @@
     const box = root.querySelector('.psd-chat-box');
     const log = root.querySelector('.psd-chat-log');
     const form = root.querySelector('form');
+    const messageInput = form.elements.namedItem('message');
     const toggle = root.querySelector('.psd-chat-toggle');
     const support = root.querySelector('[data-support]');
     let lastQuestion = '';
     let lastAnswer = '';
     const headers = { 'Content-Type': 'application/json', Accept: 'application/json', 'X-CSRF-TOKEN': root.dataset.token };
+
+    messageInput.addEventListener('input', () => {
+        messageInput.setCustomValidity(messageInput.value.trim().length < 2 ? 'Enter at least 2 characters.' : '');
+    });
 
     const add = (text, who) => {
         const p = document.createElement('p');
@@ -25,9 +30,12 @@
 
     form.addEventListener('submit', async (event) => {
         event.preventDefault();
+        messageInput.setCustomValidity(messageInput.value.trim().length < 2 ? 'Enter at least 2 characters.' : '');
+        if (!form.reportValidity()) return;
         const message = form.message.value.trim();
         if (!message) return;
         form.reset();
+        messageInput.setCustomValidity('');
         lastQuestion = message;
         add(message, 'me');
         try {

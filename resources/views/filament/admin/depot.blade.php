@@ -8,9 +8,15 @@
       <div x-ref="rail" class="dp-rail" tabindex="0" aria-label="All skits, scroll sideways">
         @foreach($skits as $s)
           @php $look = $s->look(); $on = in_array($s->status, [\App\Enums\TrolleyStatus::Active, \App\Enums\TrolleyStatus::InService], true); @endphp
-          <button type="button" class="dp-item" :class="sel === {{ $s->id }} && 'is-sel'" @click="sel = sel === {{ $s->id }} ? null : {{ $s->id }}" style="{{ $on ? '' : 'opacity:.6' }}">
-            <x-pasada.skit :config="$look" :lights="$on" :running="$on" :label="$s->code" />
-            <b>{{ $s->code }}</b><span class="dp-badge">{{ $s->status->getLabel() }}</span>
+          <button type="button" class="dp-item {{ $on ? 'is-operational' : 'is-inactive' }}" :class="sel === {{ $s->id }} && 'is-sel'" @click="sel = sel === {{ $s->id }} ? null : {{ $s->id }}">
+            <span class="dp-item-top"><span class="dp-unit-label">{{ app()->getLocale() === 'fil' ? 'YUNIT NG FLEET' : 'FLEET UNIT' }}</span><span class="dp-badge"><i aria-hidden="true"></i>{{ $s->status->getLabel() }}</span></span>
+            <span class="dp-vehicle-visual"><x-pasada.skit :config="$look" :lights="$on" :running="$on" :label="$s->code" /></span>
+            <strong class="dp-code">{{ $s->code }}</strong>
+            <span class="dp-metrics">
+              <span><small>{{ app()->getLocale() === 'fil' ? 'UPUAN' : 'SEATS' }}</small><b>{{ $s->capacity }}</b></span>
+              <span><small>{{ app()->getLocale() === 'fil' ? 'BIYAHE NGAYON' : 'TRIPS TODAY' }}</small><b>{{ $s->trips_today }}</b></span>
+            </span>
+            <span class="dp-driver"><span class="dp-driver-dot" aria-hidden="true"></span>{{ $s->driver?->code ?? (app()->getLocale() === 'fil' ? 'Walang nakatalagang driver' : 'No driver assigned') }}</span>
           </button>
         @endforeach
       </div>

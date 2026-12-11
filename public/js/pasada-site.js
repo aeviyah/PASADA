@@ -11,9 +11,3 @@ document.getElementById('psd-theme')?.addEventListener('click', () => {
         }).catch(() => {});
     }
 });
-
-document.getElementById('psd-motion')?.addEventListener('click', (event) => {
-    const paused = document.body.classList.toggle('psd-paused');
-    event.currentTarget.setAttribute('aria-pressed', String(paused));
-    event.currentTarget.textContent = paused ? event.currentTarget.dataset.resume : event.currentTarget.dataset.pause;
-});

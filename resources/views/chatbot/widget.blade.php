@@ -24,7 +24,7 @@
         <header>PASADA Assistant <small>Local Assistant</small></header>
         <div class="psd-chat-log" aria-live="polite"></div>
         <form>
-            <input name="message" maxlength="500" autocomplete="off" placeholder="Magkano ang pamasahe?" aria-label="Message">
+            <input name="message" type="text" required minlength="2" maxlength="500" autocomplete="off" placeholder="Magkano ang pamasahe?" aria-label="Message">
             <button class="psd-btn" type="submit">Send</button>
             <button class="psd-btn" type="button" data-support>Talk to admin</button>
         </form>

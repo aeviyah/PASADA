@@ -24,9 +24,10 @@ use Illuminate\View\Middleware\ShareErrorsFromSession;
 
 class MonochromeTheme
 {
-    /** Muted blue (primary), slate-blue greys and steel blue; shades are 'r, g, b' strings as Filament expects. */
+    /** PASADA blue brand scale; shades are 'r, g, b' strings as Filament expects. */
     public const BLUE = [50 => '242, 246, 251', 100 => '227, 236, 246', 200 => '199, 218, 238', 300 => '157, 187, 221', 400 => '111, 152, 200', 500 => '84, 127, 175', 600 => '65, 107, 152', 700 => '52, 86, 121', 800 => '41, 75, 117', 900 => '32, 56, 88', 950 => '19, 34, 56'];
 
+    /** Cool blue-gray neutral scale; shades follow Filament's RGB format. */
     public const SLATE = [50 => '244, 247, 251', 100 => '232, 238, 246', 200 => '208, 219, 233', 300 => '169, 188, 211', 400 => '122, 146, 178', 500 => '91, 111, 163', 600 => '73, 91, 130', 700 => '58, 73, 104', 800 => '30, 48, 76', 900 => '16, 30, 53', 950 => '11, 21, 36'];
 
     public const STEEL = [50 => '240, 247, 252', 100 => '222, 236, 247', 200 => '190, 217, 238', 300 => '140, 186, 224', 400 => '90, 152, 205', 500 => '70, 130, 180', 600 => '54, 104, 148', 700 => '45, 85, 120', 800 => '38, 70, 100', 900 => '32, 58, 84', 950 => '20, 36, 54'];
@@ -47,7 +48,7 @@ class MonochromeTheme
                 'danger' => Color::Orange,
             ])
             ->darkMode(true)
-            ->defaultThemeMode(ThemeMode::Dark)
+            ->defaultThemeMode(ThemeMode::Light)
             ->sidebarCollapsibleOnDesktop()
             ->maxContentWidth('full')
             ->login()
@@ -58,6 +59,10 @@ class MonochromeTheme
             ->renderHook(
                 PanelsRenderHook::HEAD_END,
                 fn (): string => view('filament.hooks.head')->render(),
+            )
+            ->renderHook(
+                PanelsRenderHook::BODY_START,
+                fn (): string => view('partials.startup-splash')->render(),
             )
             ->renderHook(
                 PanelsRenderHook::AUTH_LOGIN_FORM_BEFORE,
@@ -73,7 +78,7 @@ class MonochromeTheme
             )
             ->renderHook(
                 PanelsRenderHook::BODY_END,
-                fn (): string => '<script>(function(){if (\"serviceWorker\" in navigator) navigator.serviceWorker.register(\"/sw.js\").catch(function(){});function clearQueue(){try{Object.keys(sessionStorage).filter(function(k){return k.indexOf(\"psd-queue-\")===0;}).forEach(function(k){sessionStorage.removeItem(k);});}catch(e){}}document.addEventListener(\"submit\",function(e){if(e.target&&String(e.target.action).indexOf(\"logout\")>-1)clearQueue();},true);document.addEventListener(\"click\",function(e){var a=e.target.closest&&e.target.closest(\"a[href*=logout]\");if(a)clearQueue();},true);})();</script>'.(auth()->check() ? Blade::render("@include('chatbot.widget')") : ''),
+                fn (): string => '<div class="pz-ambient" aria-hidden="true"><i class="pz-ambient-light pz-ambient-light--blue"></i><i class="pz-ambient-light pz-ambient-light--cyan"></i></div>'.'<script>(function(){if (\"serviceWorker\" in navigator) navigator.serviceWorker.register(\"/sw.js\").catch(function(){});function clearQueue(){try{Object.keys(sessionStorage).filter(function(k){return k.indexOf(\"psd-queue-\")===0;}).forEach(function(k){sessionStorage.removeItem(k);});}catch(e){}}document.addEventListener(\"submit\",function(e){if(e.target&&String(e.target.action).indexOf(\"logout\")>-1)clearQueue();},true);document.addEventListener(\"click\",function(e){var a=e.target.closest&&e.target.closest(\"a[href*=logout]\");if(a)clearQueue();},true);})();</script>'.(auth()->check() ? Blade::render("@include('chatbot.widget')") : ''),
             )
             ->middleware([
                 EncryptCookies::class,

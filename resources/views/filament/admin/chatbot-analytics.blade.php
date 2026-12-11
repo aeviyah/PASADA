@@ -1,4 +1,24 @@
 <x-filament-panels::page>
-  <div class="glass"><h3>Top questions</h3>@forelse($this->top() as $r)<div>{{ $r->c }}× {{ $r->prompt }}</div>@empty<p>No data yet.</p>@endforelse</div>
-  <div class="glass"><h3>Unanswered (add them to Chatbot FAQ)</h3>@forelse($this->unanswered() as $r)<div>{{ $r->c }}× {{ $r->prompt }}</div>@empty<p>None.</p>@endforelse</div>
+  <div class="chatbot-analytics-grid">
+    <section class="chatbot-analytics-panel">
+      <header><span class="analytics-overline">Conversation trends</span><h2>Top questions</h2></header>
+      <div class="analytics-question-list">
+        @forelse($this->top() as $r)
+          <article><span class="analytics-count">{{ $r->c }}×</span><p>{{ $r->prompt }}</p></article>
+        @empty
+          <p class="analytics-empty">No questions have been recorded yet.</p>
+        @endforelse
+      </div>
+    </section>
+    <section class="chatbot-analytics-panel">
+      <header><span class="analytics-overline">Needs review</span><h2>Unanswered questions</h2><p>Add useful responses to Chatbot FAQ.</p></header>
+      <div class="analytics-question-list">
+        @forelse($this->unanswered() as $r)
+          <article><span class="analytics-count">{{ $r->c }}×</span><p>{{ $r->prompt }}</p></article>
+        @empty
+          <p class="analytics-empty">No unanswered questions need review.</p>
+        @endforelse
+      </div>
+    </section>
+  </div>
 </x-filament-panels::page>

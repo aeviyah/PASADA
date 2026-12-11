@@ -1,0 +1,3319 @@
+/* PASADA transit design system: editorial route hierarchy, operational panels, and clear data surfaces. */
+:root,
+:root[data-theme="dark"],
+html.fi.dark {
+    --rd-page: #131B27;
+    --rd-surface: #1B2635;
+    --rd-panel: #243247;
+    --rd-raised: #2E4058;
+    --rd-line: rgba(201, 218, 237, .14);
+    --rd-text: #F4F7FB;
+    --rd-muted: #B5C2D2;
+    --rd-brand: #416B98;
+    --rd-brand-bright: #8DB4E2;
+    --rd-brand-wash: rgba(84, 127, 175, .18);
+    --rd-route: #E9EFF6;
+    --rd-route-text: #1D2A3A;
+    --rd-route-muted: #59697C;
+    --rd-shadow: 0 12px 30px rgba(0, 0, 0, .24);
+    --pz-red: #416B98;
+    --pz-red-2: #8DB4E2;
+    --pz-red-d: #294B75;
+    --pz-red-soft: rgba(84, 127, 175, .18);
+    --pz-sky0: #131B27;
+    --pz-sky1: #1B2635;
+    --pz-sky2: #243247;
+    --pz-sun: #2A3F5B;
+    --pz-sun-core: #456B95;
+    --pz-city: #0E1520;
+    --pz-hill1: #1A283B;
+    --pz-hill2: #101A29;
+    --pz-tree: #0E1520;
+    --pz-pole: #2E4058;
+    --pz-wire: #294B75;
+    --pz-skit: #416B98;
+    --pz-skit-d: #294B75;
+    --pz-glass: rgba(27, 38, 53, .96);
+    --pz-glass-hi: rgba(36, 50, 71, .98);
+    --pz-edge: rgba(201, 218, 237, .14);
+    --pz-scene-op: .28;
+    --pz-star: .22;
+}
+
+:root[data-theme="light"],
+html.fi:not(.dark) {
+    --rd-page: #F2F5F9;
+    --rd-surface: #E7EDF4;
+    --rd-panel: #FFFFFF;
+    --rd-raised: #F2F6FA;
+    --rd-line: rgba(37, 57, 82, .14);
+    --rd-text: #1D2A3A;
+    --rd-muted: #59697C;
+    --rd-brand: #416B98;
+    --rd-brand-bright: #294B75;
+    --rd-brand-wash: rgba(65, 107, 152, .1);
+    --rd-route: #F7FAFD;
+    --rd-route-text: #1D2A3A;
+    --rd-route-muted: #59697C;
+    --rd-shadow: 0 10px 24px rgba(37, 57, 82, .08);
+    --pz-red: #416B98;
+    --pz-red-2: #547FAF;
+    --pz-red-d: #294B75;
+    --pz-red-soft: rgba(65, 107, 152, .12);
+    --pz-sky0: #F2F5F9;
+    --pz-sky1: #E7EDF4;
+    --pz-sky2: #D5DFEA;
+    --pz-sun: #FFFFFF;
+    --pz-sun-core: #F7FAFD;
+    --pz-city: #B9C7D7;
+    --pz-hill1: #AABACC;
+    --pz-hill2: #8A9CB1;
+    --pz-tree: #59697C;
+    --pz-pole: #59697C;
+    --pz-wire: #416B98;
+    --pz-skit: #416B98;
+    --pz-skit-d: #294B75;
+    --pz-glass: rgba(255, 255, 255, .95);
+    --pz-glass-hi: rgba(255, 255, 255, .98);
+    --pz-edge: rgba(37, 57, 82, .14);
+    --pz-scene-op: .16;
+    --pz-star: 0;
+}
+
+* { scrollbar-color: var(--rd-raised) var(--rd-page); }
+
+/* FILAMENT APPLICATION SHELL */
+html.fi body,
+html.fi .fi-body,
+html.fi .fi-layout {
+    background: var(--rd-page) !important;
+    color: var(--rd-text);
+}
+
+html.fi.dark .fi-body,
+html.fi.dark .fi-simple-layout {
+    background: var(--rd-page) !important;
+}
+
+html.fi:not(.dark) .fi-body,
+html.fi:not(.dark) .fi-simple-layout {
+    background:
+        var(--rd-page) !important;
+}
+
+html.fi .fi-sidebar {
+    background: var(--rd-surface) !important;
+    border-right: 1px solid var(--rd-line) !important;
+    box-shadow: 8px 0 28px rgba(2, 8, 20, .12) !important;
+    backdrop-filter: none !important;
+}
+
+html.fi .fi-sidebar-header {
+    min-height: 5rem;
+    padding: 1rem 1.1rem;
+    border-bottom: 1px solid var(--rd-line);
+}
+
+html.fi .fi-sidebar-nav {
+    padding: .8rem .7rem 1.2rem;
+}
+
+html.fi .fi-sidebar-group-label {
+    margin: 1rem .75rem .4rem;
+    color: var(--rd-muted) !important;
+    font-size: .68rem !important;
+    font-weight: 750 !important;
+    letter-spacing: .12em;
+}
+
+html.fi .fi-sidebar-item-button {
+    min-height: 2.8rem;
+    margin-block: .12rem;
+    padding-inline: .8rem;
+    border: 1px solid transparent;
+    border-radius: .7rem;
+    color: var(--rd-muted);
+    transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+}
+
+html.fi .fi-sidebar-item-button:hover {
+    background: var(--rd-brand-wash) !important;
+    color: var(--rd-text) !important;
+}
+
+html.fi .fi-sidebar-item.fi-active > .fi-sidebar-item-button,
+html.fi .fi-sidebar-item-button[aria-current="page"] {
+    background: var(--rd-brand-wash) !important;
+    border-color: var(--rd-line) !important;
+    box-shadow: inset 3px 0 0 var(--rd-brand-bright) !important;
+    color: var(--rd-text) !important;
+}
+
+html.fi .fi-sidebar-item-icon {
+    color: var(--rd-brand-bright) !important;
+}
+
+html.fi .fi-topbar > nav {
+    min-height: 4.25rem;
+    background: var(--rd-surface) !important;
+    border-bottom: 1px solid var(--rd-line) !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+}
+
+html.fi .fi-main-ctn {
+    background: transparent !important;
+}
+
+html.fi .fi-main {
+    width: min(100%, 1680px);
+    margin-inline: auto;
+    padding: clamp(1rem, 2.4vw, 2.25rem) clamp(1rem, 3vw, 3rem) 3rem;
+}
+
+html.fi .fi-header {
+    align-items: flex-end;
+    gap: 1.25rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.15rem;
+    border-bottom: 1px solid var(--rd-line);
+}
+
+html.fi .fi-header-heading {
+    color: var(--rd-text) !important;
+    font-size: clamp(1.5rem, 2.4vw, 2rem) !important;
+    font-weight: 760 !important;
+    letter-spacing: -.025em;
+    line-height: 1.15;
+    text-transform: none !important;
+    background: none !important;
+    -webkit-text-fill-color: currentColor !important;
+}
+
+html.fi .fi-header-subheading,
+html.fi .fi-section-description,
+html.fi .fi-fo-field-wrp-helper-text {
+    color: var(--rd-muted) !important;
+}
+
+html.fi .fi-header-actions-ctn {
+    gap: .6rem;
+}
+
+/* PANEL AND DASHBOARD HIERARCHY */
+html.fi .fi-section,
+html.fi .fi-ta-ctn,
+html.fi .fi-wi-chart > .fi-section,
+html.fi .fi-wi-table > .fi-section,
+html.fi .fi-simple-main,
+html.fi .fi-simple-page {
+    min-width: 0;
+    overflow: visible;
+    background: var(--rd-panel) !important;
+    border: 1px solid var(--rd-line) !important;
+    border-radius: .7rem !important;
+    box-shadow: var(--rd-shadow) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+html.fi .fi-ta-ctn { position: relative; }
+
+html.fi .fi-ta-content {
+    overflow-x: auto;
+    border-radius: 0 0 1rem 1rem;
+}
+
+html.fi .fi-section-header,
+html.fi .fi-ta-header,
+html.fi .fi-wi-chart-header,
+html.fi .fi-wi-table-header {
+    padding: 1.1rem 1.25rem;
+    background: var(--rd-surface);
+    border-bottom: 1px solid var(--rd-line);
+}
+
+html.fi .fi-section-header-heading,
+html.fi .fi-wi-chart-heading,
+html.fi .fi-wi-table-heading {
+    color: var(--rd-text) !important;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: -.01em;
+    text-transform: none !important;
+}
+
+html.fi .fi-section-content-ctn,
+html.fi .fi-section-content,
+html.fi .fi-wi-chart-content,
+html.fi .fi-wi-table-content {
+    min-width: 0;
+}
+
+html.fi .fi-section-content {
+    padding: 1.2rem 1.25rem;
+}
+
+html.fi .fi-wi-stats-overview {
+    gap: .85rem;
+}
+
+html.fi .fi-wi-stats-overview-stat {
+    position: relative;
+    min-height: 9rem;
+    padding: 1.15rem 1.2rem;
+    overflow: hidden;
+    background: var(--rd-panel) !important;
+    border: 1px solid var(--rd-line) !important;
+    border-radius: .7rem !important;
+    box-shadow: var(--rd-shadow) !important;
+    transition: transform .24s ease, border-color .24s ease, box-shadow .24s ease;
+}
+
+html.fi .fi-wi-stats-overview-stat::before {
+    position: absolute;
+    inset: auto 0 0;
+    height: 3px;
+    background: var(--rd-brand);
+    content: "";
+}
+
+html.fi .fi-wi-stats-overview-stat:hover {
+    transform: translateY(-3px);
+    border-color: var(--rd-brand-bright) !important;
+}
+
+html.fi .fi-wi-stats-overview-stat-label {
+    color: var(--rd-muted) !important;
+    font-size: .78rem;
+    font-weight: 650;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+}
+
+html.fi .fi-wi-stats-overview-stat-value {
+    color: var(--rd-text) !important;
+    font-size: clamp(1.5rem, 2vw, 2rem) !important;
+    font-weight: 760 !important;
+    font-variant-numeric: tabular-nums;
+    background: none !important;
+    -webkit-text-fill-color: currentColor !important;
+}
+
+html.fi .fi-wi-stats-overview-stat-description {
+    color: var(--rd-muted) !important;
+    font-size: .82rem;
+}
+
+/* TABLES: separate the toolbar, headings, records, and actions for faster scanning. */
+html.fi .fi-ta-header-toolbar {
+    display: flex;
+    align-items: center;
+    gap: .7rem;
+    padding: 1rem 1.15rem;
+    background: var(--rd-surface);
+    border-bottom: 1px solid var(--rd-line);
+}
+
+html.fi .fi-ta-search-field {
+    flex: 1 1 18rem;
+    max-width: 28rem;
+}
+
+html.fi .fi-ta-content {
+    overflow-x: auto;
+    background: var(--rd-panel);
+}
+
+html.fi .fi-ta-table {
+    min-width: 40rem;
+}
+
+html.fi .fi-ta-header-cell {
+    padding-block: .8rem;
+    background: var(--rd-surface) !important;
+    color: var(--rd-muted) !important;
+    border-bottom: 1px solid var(--rd-line) !important;
+    font-size: .7rem;
+    font-weight: 750;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+html.fi .fi-ta-cell {
+    padding-block: .85rem;
+    color: var(--rd-text);
+    border-bottom: 1px solid var(--rd-line) !important;
+}
+
+html.fi .fi-ta-row {
+    background: var(--rd-panel);
+    transition: background-color .18s ease;
+}
+
+html.fi .fi-ta-row:hover {
+    background: var(--rd-brand-wash) !important;
+}
+
+html.fi .fi-ta-actions,
+html.fi .fi-ta-record-actions {
+    gap: .35rem;
+}
+
+html.fi .fi-ta-pagination {
+    padding: .85rem 1.15rem;
+    background: var(--rd-surface);
+    border-top: 1px solid var(--rd-line);
+}
+
+/* FORMS: stronger field labels, grouped panels, and consistent input rhythm. */
+html.fi .fi-fo-section {
+    margin-bottom: 1rem;
+    background: var(--rd-surface) !important;
+    border: 1px solid var(--rd-line) !important;
+    border-radius: .9rem !important;
+}
+
+html.fi .fi-fo-section-header {
+    padding: 1rem 1.15rem;
+    border-bottom: 1px solid var(--rd-line);
+}
+
+html.fi .fi-fo-section-content-ctn {
+    padding: 1.15rem;
+}
+
+html.fi .fi-fo-field-wrp-label {
+    color: var(--rd-text) !important;
+    font-size: .82rem;
+    font-weight: 650;
+}
+
+html.fi .fi-input-wrp {
+    min-height: 2.8rem;
+    background: var(--rd-surface) !important;
+    border: 1px solid var(--rd-line) !important;
+    border-radius: .65rem !important;
+    box-shadow: none !important;
+}
+
+html.fi .fi-input-wrp:focus-within {
+    border-color: var(--rd-brand-bright) !important;
+    outline: 3px solid color-mix(in srgb, var(--rd-brand-bright) 25%, transparent);
+    outline-offset: 1px;
+}
+
+html.fi .fi-input-wrp:focus-within {
+    box-shadow: none !important;
+}
+
+html.fi .fi-input-wrp input,
+html.fi .fi-input-wrp select,
+html.fi .fi-input-wrp textarea,
+html.fi textarea {
+    color: var(--rd-text) !important;
+}
+
+html.fi textarea {
+    min-height: 8rem;
+    padding: .8rem .9rem;
+    background: var(--rd-surface) !important;
+    border: 1px solid var(--rd-line) !important;
+    border-radius: .65rem !important;
+}
+
+html.fi .fi-btn {
+    min-height: 2.65rem;
+    border-radius: .65rem !important;
+    font-weight: 680;
+    letter-spacing: 0;
+    box-shadow: none !important;
+    text-shadow: none !important;
+}
+
+html.fi .fi-btn.fi-color-primary,
+html.fi .fi-ac-btn-action.fi-color-primary {
+    background: var(--rd-brand) !important;
+    border-color: var(--rd-brand) !important;
+    color: #FFFFFF !important;
+}
+
+html.fi .fi-btn:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+}
+
+/* Search, filters, action menus, alerts, and confirmation dialogs share the app surfaces. */
+html.fi .fi-dropdown-panel,
+html.fi .fi-modal-window,
+html.fi .fi-modal-slide-over-window,
+html.fi .fi-global-search-results-ctn,
+html.fi .fi-no-notification {
+    background: var(--rd-panel) !important;
+    border: 1px solid var(--rd-line) !important;
+    border-radius: .9rem !important;
+    color: var(--rd-text) !important;
+    box-shadow: var(--rd-shadow) !important;
+    backdrop-filter: none !important;
+}
+
+html.fi .fi-modal-window,
+html.fi .fi-modal-slide-over-window {
+    max-height: min(90dvh, 56rem);
+}
+
+html.fi .fi-modal-content,
+html.fi .fi-modal-slide-over-content {
+    min-width: 0;
+    overflow-y: auto;
+}
+
+html.fi .fi-modal-header,
+html.fi .fi-modal-footer,
+html.fi .fi-modal-slide-over-header,
+html.fi .fi-modal-slide-over-footer {
+    background: var(--rd-surface);
+    border-color: var(--rd-line) !important;
+}
+
+html.fi .fi-notification {
+    border: 1px solid var(--rd-line);
+    border-radius: .8rem;
+    box-shadow: var(--rd-shadow);
+}
+
+/* Role dashboards use purposeful hero strips and aligned data groups. */
+.pasada-driver-dashboard,
+.pasada-passenger-dashboard,
+.pasada-settings-page,
+.driver-attendance-page,
+.insights-workspace {
+    display: grid;
+    gap: 1rem;
+}
+
+.driver-next-trip,
+.passenger-welcome-panel,
+.settings-intro-panel,
+.attendance-clock-panel,
+.insights-summary-panel,
+.insights-editor-panel {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: clamp(1.2rem, 2.5vw, 2rem);
+    overflow: hidden;
+    background: var(--rd-panel);
+    border: 1px solid var(--rd-line);
+    border-radius: .75rem;
+    box-shadow: var(--rd-shadow);
+}
+
+.driver-next-trip::after,
+.passenger-welcome-panel::after,
+.settings-intro-panel::after {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 5px;
+    background: var(--rd-brand);
+    content: "";
+}
+
+.driver-overline,
+.passenger-overline,
+.settings-overline,
+.attendance-overline,
+.insights-panel-heading > span {
+    display: block;
+    margin-bottom: .45rem;
+    color: var(--rd-brand-bright);
+    font-size: .7rem;
+    font-weight: 760;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+}
+
+.driver-next-copy h2,
+.passenger-welcome-panel h2,
+.settings-intro-panel h2,
+.attendance-clock-panel h2,
+.insights-panel-heading h2 {
+    margin: 0;
+    color: var(--rd-text);
+    font-size: clamp(1.3rem, 2.4vw, 1.85rem);
+    font-weight: 760;
+    letter-spacing: -.025em;
+    line-height: 1.2;
+}
+
+.driver-next-copy p,
+.passenger-welcome-panel p,
+.settings-intro-panel p,
+.attendance-clock-panel p,
+.insights-panel-heading p {
+    margin: .5rem 0 0;
+    color: var(--rd-muted);
+}
+
+.driver-trip-status {
+    display: inline-flex;
+    margin-top: .8rem;
+    padding: .3rem .65rem;
+    background: var(--rd-brand-wash);
+    border: 1px solid var(--rd-line);
+    border-radius: 99px;
+    color: var(--rd-brand-bright);
+    font-size: .76rem;
+    font-weight: 700;
+}
+
+.driver-next-actions,
+.settings-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem;
+}
+
+.driver-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .8rem;
+}
+
+.driver-kpi-card,
+.passenger-summary-stats > div {
+    display: grid;
+    align-content: space-between;
+    gap: 1rem;
+    min-height: 7.2rem;
+    padding: 1rem 1.15rem;
+    background: var(--rd-panel);
+    border: 1px solid var(--rd-line);
+    border-radius: .85rem;
+}
+
+.driver-kpi-card span,
+.passenger-summary-stats span {
+    color: var(--rd-muted);
+    font-size: .77rem;
+    font-weight: 650;
+}
+
+.driver-kpi-card strong,
+.passenger-summary-stats strong {
+    color: var(--rd-text);
+    font-size: clamp(1.35rem, 2.4vw, 1.9rem);
+    font-variant-numeric: tabular-nums;
+}
+
+.driver-map-panel,
+.passenger-map-panel,
+.passenger-skit-heading {
+    min-width: 0;
+}
+
+.passenger-welcome-panel {
+    align-items: flex-end;
+}
+
+.passenger-summary-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(8rem, 1fr));
+    gap: .65rem;
+}
+
+.passenger-summary-stats > div {
+    min-height: 5.5rem;
+    gap: .5rem;
+}
+
+.pd-grid {
+    display: grid;
+    grid-template-columns: minmax(16rem, .8fr) minmax(0, 1.6fr);
+    align-items: stretch;
+    gap: 1rem;
+}
+
+.pd-skit {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 24rem;
+    padding: 1.25rem;
+    cursor: pointer;
+}
+
+.passenger-skit-heading {
+    display: flex;
+    justify-content: space-between;
+    color: var(--rd-text);
+    font-weight: 700;
+}
+
+.passenger-skit-heading small,
+.passenger-skit-hint {
+    color: var(--rd-muted);
+    font-weight: 450;
+}
+
+.attendance-clock-panel {
+    min-height: 14rem;
+}
+
+.attendance-action {
+    min-width: 9rem;
+    min-height: 3rem !important;
+    margin-top: 1rem;
+}
+
+.attendance-clock-mark {
+    display: grid;
+    width: clamp(6rem, 15vw, 9rem);
+    aspect-ratio: 1;
+    place-items: center;
+    border: 1px solid var(--rd-line);
+    border-radius: 50%;
+    background: var(--rd-brand-wash);
+    color: var(--rd-brand-bright);
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: .1em;
+}
+
+.attendance-history-panel {
+    padding: 1.2rem;
+    background: var(--rd-panel);
+    border: 1px solid var(--rd-line);
+    border-radius: 1rem;
+}
+
+.attendance-history-heading h2 {
+    margin: 0 0 1rem;
+    color: var(--rd-text);
+    font-size: 1.15rem;
+}
+
+.attendance-history-list {
+    display: grid;
+}
+
+.attendance-history-list article {
+    display: grid;
+    grid-template-columns: 5rem minmax(0, 1fr);
+    align-items: center;
+    gap: 1rem;
+    padding: .9rem .25rem;
+    border-top: 1px solid var(--rd-line);
+}
+
+.attendance-history-list time {
+    color: var(--rd-brand-bright);
+    font-size: .82rem;
+    font-weight: 700;
+}
+
+.attendance-history-list article div {
+    display: grid;
+    gap: .25rem;
+}
+
+.attendance-history-list article strong {
+    color: var(--rd-text);
+    font-size: .9rem;
+}
+
+.attendance-history-list article small {
+    color: var(--rd-muted);
+}
+
+.settings-intro-panel {
+    display: block;
+}
+
+.settings-form {
+    display: grid;
+    gap: 1.1rem;
+}
+
+.settings-form-actions {
+    justify-content: flex-end;
+    padding-top: .5rem;
+    border-top: 1px solid var(--rd-line);
+}
+
+.insights-workspace {
+    grid-template-columns: minmax(0, 1.1fr) minmax(18rem, .9fr);
+    align-items: start;
+}
+
+.insights-summary-panel,
+.insights-editor-panel {
+    display: block;
+}
+
+.insights-panel-heading {
+    margin-bottom: 1rem;
+}
+
+.insights-list {
+    display: grid;
+    gap: .6rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.insights-list li {
+    padding: .85rem 1rem;
+    background: var(--rd-raised);
+    border: 1px solid var(--rd-line);
+    border-left: 3px solid var(--rd-brand);
+    border-radius: .7rem;
+    color: var(--rd-text);
+}
+
+.insights-editor-form {
+    display: grid;
+    gap: .7rem;
+}
+
+.insights-editor-form label {
+    margin-top: .25rem;
+    color: var(--rd-text);
+    font-size: .82rem;
+    font-weight: 650;
+}
+
+/* EXISTING PUBLIC TRANSIT EXPERIENCE */
+body.psd-site {
+    color: var(--rd-text);
+    background-color: var(--rd-page);
+}
+
+body.psd-site .pz-nav {
+    min-height: 4.5rem;
+    padding: .55rem .85rem;
+    background: color-mix(in srgb, var(--rd-surface) 96%, transparent) !important;
+    border: 1px solid var(--rd-line) !important;
+    border-radius: 1rem !important;
+    box-shadow: 0 14px 30px rgba(2, 8, 20, .2) !important;
+}
+
+body.psd-site .pz-brand {
+    flex: 0 0 auto;
+    color: var(--rd-text);
+    font-size: .9rem;
+    letter-spacing: .16em;
+}
+
+body.psd-site .pz-links {
+    gap: .2rem;
+}
+
+body.psd-site .pz-links a {
+    padding: .65rem .75rem;
+    border-radius: .65rem;
+    color: var(--rd-muted);
+    font-size: .84rem;
+    font-weight: 620;
+    transition: color .18s ease, background-color .18s ease;
+}
+
+body.psd-site .pz-links a:hover,
+body.psd-site .pz-links a[aria-current="page"] {
+    background: var(--rd-brand-wash);
+    color: var(--rd-brand-bright);
+}
+
+body.psd-site .pz-tools {
+    gap: .45rem;
+}
+
+body.psd-site .pz-hero {
+    min-height: min(78vh, 46rem);
+    padding-block: clamp(2rem, 5vh, 4rem);
+    gap: clamp(1.5rem, 4vw, 4rem);
+}
+
+body.psd-site .pz-hero h1 {
+    max-width: 8ch;
+    font-size: clamp(3.6rem, 8vw, 7.2rem);
+    line-height: .9;
+    letter-spacing: -.06em;
+    text-transform: none;
+}
+
+body.psd-site .pz-hero .pz-lead {
+    max-width: 48ch;
+    font-size: clamp(1rem, 1.5vw, 1.2rem);
+    line-height: 1.65;
+}
+
+body.psd-site .pz-portal {
+    padding: clamp(1.1rem, 2.4vw, 1.8rem);
+    background: var(--rd-surface) !important;
+    border: 1px solid var(--rd-line) !important;
+    border-radius: 1.1rem !important;
+    box-shadow: var(--rd-shadow) !important;
+}
+
+body.psd-site .pz-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(8rem, 1fr));
+    max-width: 31rem;
+    gap: .65rem;
+}
+
+body.psd-site .pz-stat {
+    min-height: 5.25rem;
+    padding: .8rem .95rem;
+    background: var(--rd-panel) !important;
+    border: 1px solid var(--rd-line);
+    border-radius: .8rem;
+}
+
+body.psd-site .pz-stat b {
+    color: var(--rd-brand-bright);
+    font-size: 1.25rem;
+}
+
+body.psd-site .pz-stat span {
+    color: var(--rd-muted);
+    font-size: .72rem;
+    letter-spacing: .05em;
+}
+
+body.psd-site .pz-grid4 {
+    gap: .85rem;
+}
+
+body.psd-site .pz-card {
+    min-height: 13rem;
+    padding: 1.2rem;
+    background: var(--rd-panel) !important;
+    border: 1px solid var(--rd-line);
+    border-radius: .9rem;
+}
+
+body.psd-site .pz-card h3 {
+    color: var(--rd-text);
+    font-size: 1rem;
+}
+
+body.psd-site .pz-card p {
+    color: var(--rd-muted);
+    font-size: .88rem;
+    line-height: 1.55;
+}
+
+body.psd-site .pz-board {
+    background: var(--rd-surface) !important;
+    border: 1px solid var(--rd-line);
+    border-radius: .75rem;
+    box-shadow: var(--rd-shadow);
+}
+
+body.psd-site .pz-board > header {
+    padding: 1rem 1.1rem;
+    background: var(--rd-surface) !important;
+    border-bottom: 1px solid var(--rd-line);
+    color: var(--rd-text);
+    font-size: .78rem;
+    letter-spacing: .1em;
+}
+
+body.psd-site button.pz-row {
+    width: calc(100% - 1.2rem);
+    min-height: 4.4rem;
+    margin: .55rem .6rem;
+    padding: .75rem .9rem;
+    grid-template-columns: 4.5rem minmax(0, 1fr) auto !important;
+    gap: .8rem;
+    background: var(--rd-route) !important;
+    border: 1px solid rgba(40, 41, 43, .12) !important;
+    border-radius: .8rem;
+    color: var(--rd-route-text);
+}
+
+body.psd-site button.pz-row:hover {
+    background: #FFFFFF !important;
+    border-color: var(--rd-brand) !important;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, .1);
+}
+
+body.psd-site .pz-row .t {
+    color: var(--rd-brand);
+    font-size: 1.12rem;
+}
+
+body.psd-site .pz-row small {
+    margin-top: .2rem;
+    color: var(--rd-route-muted);
+}
+
+body.psd-site .pz-chip {
+    padding: .36rem .65rem;
+    background: rgba(65, 107, 152, .1);
+    border: 1px solid rgba(65, 107, 152, .22);
+    color: #294B75;
+    font-size: .72rem;
+}
+
+body.psd-site .pz-route,
+body.psd-site .pz-stinfo {
+    background: var(--rd-route) !important;
+    border: 1px solid rgba(40, 41, 43, .12);
+    border-radius: .9rem;
+}
+
+body.psd-site .pz-route h3 {
+    color: var(--rd-route-text);
+}
+
+body.psd-site .pz-route p,
+body.psd-site .pz-hintline {
+    color: var(--rd-route-muted);
+}
+
+html.fi :is(button, a, input, select, textarea, [tabindex]):focus-visible,
+body.psd-site :is(button, a, input, select, textarea, [tabindex]):focus-visible {
+    outline: 3px solid var(--rd-brand-bright) !important;
+    outline-offset: 3px;
+}
+
+body.psd-site :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
+    min-height: 2.9rem;
+    padding: .7rem .85rem;
+    background: var(--rd-panel) !important;
+    border: 1px solid var(--rd-line) !important;
+    border-radius: .7rem !important;
+    color: var(--rd-text) !important;
+}
+
+body.psd-site label {
+    color: var(--rd-text);
+    font-size: .83rem;
+    font-weight: 650;
+}
+
+body.psd-site .pz-btn:not(.ghost),
+body.psd-site .pb-btn:not(.ghost) {
+    background: var(--rd-brand) !important;
+    border: 1px solid var(--rd-brand-bright) !important;
+    border-radius: .7rem;
+    color: #FFFFFF !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+}
+
+body.psd-site .pz-btn.ghost,
+body.psd-site .pb-btn.ghost,
+body.psd-site .pz-ico,
+body.psd-site .pb-icon {
+    background: var(--rd-raised) !important;
+    border: 1px solid var(--rd-line) !important;
+    border-radius: .7rem;
+    color: var(--rd-text) !important;
+    box-shadow: none !important;
+}
+
+body.psd-site .pz-tracking-history {
+    position: relative;
+    gap: .7rem !important;
+    padding-inline-start: 1.25rem !important;
+}
+
+body.psd-site .pz-tracking-event {
+    position: relative;
+    padding: .85rem 1rem !important;
+    background: var(--rd-panel) !important;
+    border: 1px solid var(--rd-line);
+    border-left: 2px solid var(--rd-brand-bright) !important;
+    border-radius: .7rem !important;
+    color: var(--rd-text);
+}
+
+body.psd-site .pz-tracking-event::before {
+    position: absolute;
+    left: -1.52rem;
+    top: 1rem;
+    width: .55rem;
+    height: .55rem;
+    border: 2px solid var(--rd-page);
+    border-radius: 50%;
+    background: var(--rd-brand-bright);
+    content: "";
+}
+
+/* Mobile keeps the route controls accessible while letting data cards stack naturally. */
+@media (max-width: 900px) {
+    .pd-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .insights-workspace {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    body.psd-site .pz-hero {
+        min-height: 0;
+    }
+}
+
+@media (max-width: 640px) {
+    html.fi .fi-main {
+        padding: 1rem .8rem 2rem;
+    }
+
+    html.fi .fi-header {
+        align-items: flex-start;
+    }
+
+    html.fi .fi-header-actions-ctn,
+    html.fi .fi-ta-header-toolbar {
+        flex-wrap: wrap;
+        width: 100%;
+    }
+
+    html.fi .fi-ta-table {
+        min-width: 36rem;
+    }
+
+    .driver-kpi-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .driver-next-trip,
+    .passenger-welcome-panel,
+    .attendance-clock-panel {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .driver-next-actions,
+    .passenger-summary-stats {
+        width: 100%;
+    }
+
+    .passenger-summary-stats > div {
+        min-width: 0;
+    }
+
+    body.psd-site .pz-nav {
+        flex-wrap: wrap;
+    }
+
+    body.psd-site .pz-links {
+        background: var(--rd-surface) !important;
+        border: 1px solid var(--rd-line);
+        box-shadow: var(--rd-shadow);
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+    }
+
+    body.psd-site .pz-tools {
+        justify-content: flex-end;
+        margin-inline-start: auto;
+        max-width: 100%;
+    }
+
+    body.psd-site button.pz-row {
+        grid-template-columns: 3.7rem minmax(0, 1fr) !important;
+        gap: .45rem .7rem;
+    }
+
+    body.psd-site .pz-row .pz-chip {
+        grid-column: 2;
+        justify-self: start;
+    }
+
+    .attendance-clock-mark {
+        align-self: flex-end;
+        width: 5rem;
+        margin-top: -1rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html.fi .fi-wi-stats-overview-stat,
+    html.fi .fi-sidebar-item-button,
+    body.psd-site .pz-links a {
+        transition-duration: .01ms;
+    }
+}
+
+/* Visible ambient light layer: separate from content so its motion travels across
+   the whole viewport and cannot be clipped by cards or the hero section. */
+body.psd-site,
+html.fi .fi-body {
+    isolation: isolate;
+    position: relative;
+}
+
+body.psd-site > .pz-ambient,
+html.fi .fi-body > .pz-ambient {
+    position: fixed;
+    z-index: 0;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    contain: strict;
+}
+
+body.psd-site::before,
+body.psd-site::after,
+body.psd-site .pz-hero::before,
+body.psd-site .pz-hero::after,
+html.fi .fi-simple-layout::after { display: none !important; }
+
+body.psd-site > :not(.pz-ambient):not(.pz-scene),
+html.fi .fi-body > .fi-layout,
+html.fi .fi-body > .pz-ambient ~ * {
+    position: relative;
+    z-index: 1;
+}
+
+.pz-ambient-light {
+    position: absolute;
+    display: block;
+    width: clamp(23rem, 42vw, 48rem);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    filter: blur(clamp(54px, 8vw, 104px));
+    will-change: transform;
+}
+
+.pz-ambient-light--blue {
+    top: -32%;
+    left: -22%;
+    background: radial-gradient(circle, rgba(89, 157, 224, .38) 0%, rgba(65, 107, 152, .19) 34%, transparent 70%);
+    animation: pasada-light-travel 26s cubic-bezier(.45, 0, .35, 1) infinite alternate;
+}
+
+.pz-ambient-light--cyan {
+    right: -26%;
+    bottom: -35%;
+    width: clamp(20rem, 36vw, 40rem);
+    background: radial-gradient(circle, rgba(83, 194, 202, .25) 0%, rgba(65, 107, 152, .14) 39%, transparent 72%);
+    animation: pasada-light-travel-reverse 32s cubic-bezier(.45, 0, .35, 1) infinite alternate;
+}
+
+@keyframes pasada-light-travel {
+    0% { transform: translate3d(0, 0, 0) scale(.82); }
+    24% { transform: translate3d(33vw, 18vh, 0) scale(1.06); }
+    51% { transform: translate3d(69vw, 4vh, 0) scale(.94); }
+    77% { transform: translate3d(44vw, 47vh, 0) scale(1.13); }
+    100% { transform: translate3d(84vw, 63vh, 0) scale(.91); }
+}
+
+@keyframes pasada-light-travel-reverse {
+    0% { transform: translate3d(0, 0, 0) scale(.88); }
+    32% { transform: translate3d(-44vw, -18vh, 0) scale(1.12); }
+    68% { transform: translate3d(-72vw, -55vh, 0) scale(.92); }
+    100% { transform: translate3d(-20vw, -37vh, 0) scale(1.08); }
+}
+
+/* Rounder, more tactile surfaces with a consistent mobility product finish. */
+body.psd-site :is(.pz-nav, .pz-portal, .pz-board, .pz-route, .pz-stinfo, .pz-cta-band, .pz-notice) {
+    border-radius: 1.2rem !important;
+}
+
+body.psd-site :is(.pz-card, .pz-stat, .pz-route, .pz-board, .pz-portal) {
+    box-shadow: 0 16px 38px rgba(2, 15, 34, .17), inset 0 1px 0 rgba(255, 255, 255, .055) !important;
+}
+
+body.psd-site .pz-portal {
+    padding: clamp(1.25rem, 2.8vw, 2rem);
+    border-radius: 1.35rem !important;
+}
+
+body.psd-site .pz-tabs {
+    padding: .45rem;
+    border: 1px solid var(--rd-line);
+    border-radius: 1rem;
+    background: color-mix(in srgb, var(--rd-page) 65%, transparent);
+}
+
+body.psd-site .pz-tabs button {
+    min-height: 6.7rem;
+    border-radius: .85rem;
+}
+
+body.psd-site .pz-pane {
+    padding-top: .7rem;
+}
+
+body.psd-site .pz-pane li {
+    padding-block: .65rem;
+    border-bottom: 1px solid var(--rd-line);
+}
+
+body.psd-site .pz-pane li::marker { color: var(--rd-brand-bright); }
+
+html.fi .fi-dashboard-page .fi-header {
+    min-height: 9rem;
+    border-radius: 1.25rem !important;
+    box-shadow: 0 18px 44px rgba(4, 16, 32, .17), inset 0 1px 0 rgba(255, 255, 255, .06);
+}
+
+html.fi .fi-dashboard-page .fi-wi-widget > .fi-section,
+html.fi .fi-dashboard-page .fi-wi-widget > .fi-ta-ctn,
+html.fi .fi-dashboard-page .fi-wi-stats-overview-stat {
+    border-radius: 1.15rem !important;
+}
+
+html.fi .fi-dashboard-page .dp-item {
+    border-radius: 1rem !important;
+}
+
+html.fi .fi-dashboard-page .fi-wi-stats-overview-stat::before {
+    height: 4px;
+    background: linear-gradient(90deg, var(--rd-brand), var(--rd-brand-bright));
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pz-ambient-light { animation: none !important; }
+}
+
+
+/* Public pages: retain the transit motion as a quiet layer behind service content. */
+body.psd-site .pz-scene {
+    display: block !important;
+    opacity: var(--pz-scene-op, .2);
+}
+
+body.psd-site .pz-ticker {
+    display: block !important;
+    margin: 2rem -1rem 0;
+    padding: .65rem 0;
+    background: var(--rd-surface) !important;
+    border-block: 1px solid var(--rd-line) !important;
+    color: var(--rd-muted);
+    backdrop-filter: none;
+}
+
+body.psd-site .pz-ticker div {
+    animation-duration: 36s;
+    font-size: .74rem;
+    letter-spacing: .22em;
+}
+
+body.psd-site .pz-ticker span::after {
+    width: 6px;
+    height: 6px;
+    background: var(--rd-brand-bright);
+}
+
+body.psd-site .pz-nav {
+    min-height: 4.25rem;
+    gap: .6rem;
+    margin-top: .7rem;
+    padding: .45rem .7rem;
+    border-radius: .65rem !important;
+}
+
+body.psd-site .pz-nav::after,
+body.psd-site .pz-brand img {
+    animation: none !important;
+    filter: none !important;
+    box-shadow: none !important;
+}
+
+body.psd-site .pz-nav::after {
+    display: none;
+}
+
+body.psd-site .pz-brand {
+    gap: .6rem;
+    letter-spacing: .16em;
+    white-space: nowrap;
+}
+
+body.psd-site .pz-brand img {
+    border-radius: .4rem;
+}
+
+body.psd-site .pz-links {
+    gap: .1rem;
+    flex-wrap: nowrap;
+}
+
+body.psd-site .pz-links a {
+    padding: .55rem .52rem;
+    border-radius: .4rem;
+    font-size: .78rem;
+    white-space: nowrap;
+}
+
+body.psd-site .pz-tools {
+    gap: .3rem;
+}
+
+body.psd-site .pz-ico {
+    min-width: 2.3rem;
+    height: 2.3rem;
+    border-radius: .45rem;
+}
+
+body.psd-site .pz-hero {
+    min-height: 0;
+    grid-template-columns: minmax(0, 1.2fr) minmax(18rem, .8fr);
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    align-items: center;
+    padding-block: clamp(3rem, 9vh, 6.5rem) 3rem;
+}
+
+body.psd-site .pz-hero::before {
+    display: none !important;
+}
+
+body.psd-site .pz-hero h1 {
+    max-width: none;
+    margin-top: 1rem;
+    font-size: clamp(2.5rem, 5.1vw, 4.6rem);
+    line-height: 1.04;
+    letter-spacing: -.055em;
+    text-transform: none;
+}
+
+body.psd-site .pz-hero h1 span {
+    display: inline;
+    margin-right: .12em;
+}
+
+body.psd-site .pz-hero h1 .r {
+    color: var(--rd-brand-bright);
+    background: none;
+    animation: none;
+    -webkit-text-fill-color: currentColor;
+}
+
+body.psd-site .pz-eyebrow,
+body.psd-site .pz-tag {
+    animation: none;
+}
+
+body.psd-site .pz-hero .pz-lead {
+    margin-block: 1rem 1.5rem;
+    font-size: 1rem;
+    line-height: 1.65;
+}
+
+body.psd-site .pz-cta {
+    gap: .55rem;
+}
+
+body.psd-site .pz-btn:not(.ghost),
+body.psd-site .pb-btn:not(.ghost) {
+    background: var(--rd-brand) !important;
+    border-color: var(--rd-brand) !important;
+    box-shadow: none !important;
+}
+
+body.psd-site .pz-btn::after,
+body.psd-site .pb-btn::after {
+    display: none !important;
+}
+
+body.psd-site .pz-btn:hover,
+body.psd-site .pb-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: none !important;
+}
+
+body.psd-site .pz-portal {
+    padding: clamp(1.1rem, 2.5vw, 1.6rem);
+    border-top: 2px solid var(--rd-brand);
+}
+
+body.psd-site .pz-portal h2 {
+    font-size: 1.3rem;
+}
+
+body.psd-site .pz-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 36rem;
+}
+
+body.psd-site .pz-sec {
+    padding-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+body.psd-site .pz-head h2 {
+    font-size: clamp(1.6rem, 3vw, 2.3rem);
+    letter-spacing: -.035em;
+    text-transform: none;
+}
+
+body.psd-site .pz-card:hover,
+body.psd-site .pz-stat:hover {
+    transform: translateY(-2px);
+}
+
+@media (max-width: 1120px) {
+    body.psd-site .pz-burger {
+        display: grid;
+    }
+
+    body.psd-site .pz-links {
+        display: none;
+        position: absolute;
+        top: calc(100% + .4rem);
+        right: 0;
+        left: 0;
+        z-index: 70;
+        flex-direction: column;
+        align-items: stretch;
+        padding: .4rem;
+        background: var(--rd-surface) !important;
+        border: 1px solid var(--rd-line);
+        border-radius: .55rem;
+        box-shadow: var(--rd-shadow);
+    }
+
+    body.psd-site .pz-links.is-open {
+        display: flex;
+    }
+
+    body.psd-site .pz-links a {
+        padding: .75rem .8rem;
+        font-size: .9rem;
+    }
+
+    body.psd-site .pz-hero {
+        grid-template-columns: minmax(0, 1.1fr) minmax(17rem, .9fr);
+    }
+}
+
+@media (max-width: 900px) {
+    body.psd-site .pz-hero {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.5rem;
+        padding-block: 2.5rem 2rem;
+        text-align: left;
+    }
+
+    body.psd-site .pz-hero .pz-lead {
+        margin-inline: 0;
+    }
+
+    body.psd-site .pz-portal {
+        max-width: none;
+        margin: 0;
+    }
+}
+
+@media (max-width: 560px) {
+    body.psd-site .pz-nav {
+        margin-inline: .5rem;
+    }
+
+    body.psd-site .pz-tools .pz-hide-s {
+        display: none;
+    }
+
+    body.psd-site .pz-hero h1 {
+        font-size: clamp(2.45rem, 12vw, 3.6rem);
+    }
+
+    body.psd-site .pz-hero h1 span {
+        margin-right: .05em;
+    }
+
+    body.psd-site .pz-cta .pz-btn {
+        flex: 1 1 100%;
+    }
+
+    body.psd-site .pz-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* BLUE ROUTE / QUIET OPERATIONS: shared finishing rules across every Filament page. */
+html.fi .fi-sidebar {
+    box-shadow: 2px 0 14px rgba(5, 19, 37, .08) !important;
+}
+
+html.fi .fi-sidebar-header {
+    min-height: 4.5rem;
+    border-bottom-color: var(--rd-line);
+}
+
+html.fi .fi-sidebar-item-button {
+    min-height: 2.65rem;
+    margin-block: .08rem;
+    border-radius: .45rem;
+}
+
+html.fi .fi-sidebar-item.fi-active > .fi-sidebar-item-button,
+html.fi .fi-sidebar-item-button[aria-current="page"] {
+    box-shadow: inset 2px 0 0 var(--rd-brand-bright) !important;
+}
+
+html.fi .fi-main {
+    max-width: 1600px;
+    padding-top: clamp(1.15rem, 2vw, 1.8rem);
+}
+
+html.fi .fi-header {
+    margin-bottom: 1.25rem;
+    padding-bottom: .9rem;
+}
+
+html.fi .fi-section,
+html.fi .fi-ta-ctn,
+html.fi .fi-simple-main,
+html.fi .fi-simple-page,
+html.fi .fi-wi-stats-overview-stat {
+    border-radius: .65rem !important;
+    box-shadow: 0 5px 16px rgba(3, 15, 30, .06) !important;
+}
+
+html.fi .fi-section-header,
+html.fi .fi-ta-header-toolbar,
+html.fi .fi-ta-pagination {
+    background: color-mix(in srgb, var(--rd-surface) 82%, var(--rd-panel)) !important;
+}
+
+html.fi .fi-ta-header-toolbar {
+    flex-wrap: wrap;
+}
+
+html.fi .fi-ta-table {
+    width: 100%;
+}
+
+html.fi .fi-fo-section {
+    border-radius: .6rem !important;
+}
+
+html.fi .fi-input-wrp,
+html.fi .fi-btn,
+html.fi textarea {
+    border-radius: .45rem !important;
+}
+
+html.fi .fi-btn:hover {
+    filter: brightness(1.06);
+}
+
+html.fi .fi-dropdown-panel,
+html.fi .fi-modal-window,
+html.fi .fi-modal-slide-over-window,
+html.fi .fi-notification {
+    border-radius: .65rem !important;
+}
+
+.driver-next-trip,
+.passenger-welcome-panel,
+.settings-intro-panel,
+.attendance-clock-panel,
+.insights-summary-panel,
+.insights-editor-panel {
+    border-radius: .7rem;
+    box-shadow: 0 7px 20px rgba(3, 15, 30, .08);
+}
+
+@keyframes rd-content-enter {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.pasada-driver-dashboard > *,
+.pasada-passenger-dashboard > *,
+.pasada-settings-page > *,
+.driver-attendance-page > *,
+.insights-workspace > *,
+html.fi .chatbot-analytics-grid > * {
+    animation: rd-content-enter .32s ease-out both;
+}
+
+.pasada-driver-dashboard > :nth-child(2),
+.pasada-passenger-dashboard > :nth-child(2),
+.pasada-settings-page > :nth-child(2),
+.driver-attendance-page > :nth-child(2),
+.insights-workspace > :nth-child(2),
+html.fi .chatbot-analytics-grid > :nth-child(2) {
+    animation-delay: 60ms;
+}
+
+.driver-next-trip::after,
+.passenger-welcome-panel::after,
+.settings-intro-panel::after {
+    width: 3px;
+}
+
+.driver-kpi-card,
+.passenger-summary-stats > div,
+.attendance-history-panel,
+.insights-list li {
+    border-radius: .55rem;
+}
+
+body.psd-site .pz-nav {
+    border-radius: .7rem !important;
+    box-shadow: 0 5px 18px rgba(3, 15, 30, .1) !important;
+}
+
+body.psd-site .pz-portal,
+body.psd-site .pz-board,
+body.psd-site .pz-card,
+body.psd-site .pz-route,
+body.psd-site .pz-stinfo {
+    border-radius: .7rem !important;
+    box-shadow: 0 6px 18px rgba(3, 15, 30, .08) !important;
+}
+
+@media (max-width: 768px) {
+    html.fi .fi-ta-header-toolbar {
+        align-items: stretch;
+    }
+
+    html.fi .fi-ta-search-field {
+        flex-basis: 100%;
+        max-width: none;
+    }
+
+    html.fi .fi-header-actions-ctn > * {
+        max-width: 100%;
+    }
+
+    body.psd-site .pz-nav {
+        border-radius: .55rem !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pasada-driver-dashboard > *,
+    .pasada-passenger-dashboard > *,
+    .pasada-settings-page > *,
+    .driver-attendance-page > *,
+    .insights-workspace > *,
+    html.fi .chatbot-analytics-grid > * {
+        animation: none !important;
+    }
+
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+/* Login and recovery pages use the same restrained blue interface as the portals. */
+html.fi .pz-scene {
+    display: none !important;
+}
+
+html.fi .fi-simple-layout {
+    min-height: 100svh;
+    padding: 1.5rem 1rem !important;
+    background: var(--rd-page) !important;
+}
+
+html.fi .fi-simple-main {
+    width: min(100%, 34rem) !important;
+    max-width: 34rem !important;
+    padding: clamp(1.25rem, 3vw, 2rem) !important;
+    border-top: 2px solid var(--rd-brand) !important;
+}
+
+html.fi .pb-roles {
+    gap: .4rem;
+    margin-bottom: 1rem;
+}
+
+html.fi .pb-role {
+    flex-direction: row;
+    justify-content: center;
+    min-height: 2.8rem;
+    padding: .55rem .4rem;
+    border-radius: .45rem;
+    font-size: .83rem;
+}
+
+html.fi .pb-role img {
+    display: none;
+}
+
+html.fi .pb-role:hover {
+    transform: none;
+    border-color: var(--rd-brand-bright);
+}
+
+html.fi .pb-role[aria-current="true"] {
+    background: var(--rd-brand-wash);
+    border-color: var(--rd-brand-bright);
+    box-shadow: inset 0 -2px 0 var(--rd-brand-bright);
+    color: var(--rd-text);
+}
+
+html.fi .pb-auth-tools {
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+html.fi .pb-auth-tools > a {
+    color: var(--rd-muted);
+}
+
+html.fi .fi-simple-header-heading {
+    font-size: 1.55rem !important;
+    letter-spacing: -.03em !important;
+    text-transform: none !important;
+}
+
+@media (max-width: 520px) {
+    html.fi .fi-simple-layout {
+        padding: .75rem !important;
+    }
+
+    html.fi .fi-simple-main {
+        padding: 1.15rem !important;
+    }
+
+    html.fi .pb-roles {
+        gap: .3rem;
+    }
+
+    html.fi .pb-role {
+        font-size: .78rem;
+    }
+}
+
+/* Bespoke Filament pages share the same surfaces and spacing as resources. */
+html.fi .glass,
+html.fi .psd-glass-card {
+    min-width: 0;
+    padding: clamp(1rem, 2vw, 1.4rem);
+    background: var(--rd-panel) !important;
+    border: 1px solid var(--rd-line) !important;
+    border-radius: .7rem !important;
+    box-shadow: 0 5px 16px rgba(3, 15, 30, .06) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    color: var(--rd-text);
+}
+
+html.fi .btn,
+html.fi .pb-btn {
+    min-height: 2.65rem;
+    padding: .65rem .9rem;
+    border: 1px solid var(--rd-line);
+    border-radius: .45rem;
+    background: var(--rd-raised);
+    color: var(--rd-text);
+    font-weight: 650;
+    text-decoration: none;
+    transition: background-color .18s ease, border-color .18s ease, transform .18s ease;
+}
+
+html.fi .btn.primary,
+html.fi .pb-btn:not(.ghost) {
+    background: var(--rd-brand) !important;
+    border-color: var(--rd-brand) !important;
+    color: #fff !important;
+}
+
+html.fi .btn:hover,
+html.fi .pb-btn:hover {
+    border-color: var(--rd-brand-bright);
+    transform: translateY(-1px);
+}
+
+html.fi .pub {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    color: var(--rd-text);
+}
+
+html.fi .pub th {
+    padding: .75rem .9rem;
+    background: var(--rd-surface);
+    color: var(--rd-muted);
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-align: left;
+    text-transform: uppercase;
+}
+
+html.fi .pub td,
+html.fi .pub tbody th {
+    padding: .8rem .9rem;
+    border-top: 1px solid var(--rd-line);
+    background: var(--rd-panel);
+    color: var(--rd-text);
+    text-align: left;
+    text-transform: none;
+    letter-spacing: normal;
+}
+
+html.fi .chatbot-analytics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 1rem;
+}
+
+html.fi .chatbot-analytics-panel {
+    min-width: 0;
+    padding: 1.1rem;
+    background: var(--rd-panel);
+    border: 1px solid var(--rd-line);
+    border-radius: .7rem;
+}
+
+html.fi .chatbot-analytics-panel > header {
+    margin: -.1rem -.1rem .8rem;
+    padding-bottom: .8rem;
+    border-bottom: 1px solid var(--rd-line);
+}
+
+html.fi .chatbot-analytics-panel h2 {
+    margin: .2rem 0 0;
+    color: var(--rd-text);
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+html.fi .chatbot-analytics-panel header p,
+html.fi .analytics-empty {
+    margin: .35rem 0 0;
+    color: var(--rd-muted);
+    font-size: .85rem;
+}
+
+html.fi .analytics-overline,
+html.fi .booking-overline {
+    color: var(--rd-brand-bright);
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+}
+
+html.fi .analytics-question-list {
+    display: grid;
+    gap: .5rem;
+}
+
+html.fi .analytics-question-list article {
+    display: grid;
+    grid-template-columns: 3.2rem minmax(0, 1fr);
+    align-items: start;
+    gap: .7rem;
+    padding: .7rem .75rem;
+    background: var(--rd-surface);
+    border: 1px solid var(--rd-line);
+    border-radius: .5rem;
+}
+
+html.fi .analytics-question-list article p {
+    min-width: 0;
+    margin: 0;
+    color: var(--rd-text);
+    overflow-wrap: anywhere;
+}
+
+html.fi .analytics-count {
+    color: var(--rd-brand-bright);
+    font-variant-numeric: tabular-nums;
+    font-weight: 750;
+}
+
+html.fi .notification-preferences-form,
+html.fi .draft-editor-workspace,
+html.fi .driver-scan-panel {
+    display: grid;
+    gap: 1rem;
+}
+
+html.fi .notification-table-scroll,
+html.fi .manifest-table-scroll {
+    width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    border: 1px solid var(--rd-line);
+    border-radius: .55rem;
+}
+
+html.fi .notification-preferences-table {
+    min-width: 34rem;
+}
+
+html.fi .notification-preferences-table :is(th, td):not(:first-child) {
+    width: 8.5rem;
+    text-align: center;
+}
+
+html.fi .notification-preferences-table input[type="checkbox"] {
+    width: 1.1rem;
+    height: 1.1rem;
+    accent-color: var(--rd-brand-bright);
+}
+
+html.fi .notification-preferences-form > .btn {
+    justify-self: start;
+}
+
+html.fi .draft-action-group,
+html.fi .manifest-board-actions,
+html.fi .driver-scan-actions,
+html.fi .ticket-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .55rem;
+}
+
+html.fi .draft-editor-workspace > .draft-editor-note {
+    color: var(--rd-muted);
+    line-height: 1.5;
+}
+
+html.fi .manifest-board-form {
+    display: grid;
+    gap: .65rem;
+    margin-top: 1rem;
+}
+
+html.fi .driver-manifest-table {
+    width: 100%;
+    min-width: 38rem;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+html.fi .driver-manifest-table th {
+    padding: .75rem;
+    background: var(--rd-surface);
+    color: var(--rd-muted);
+    font-size: .72rem;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+
+html.fi .driver-manifest-table td {
+    padding: .75rem;
+    border-top: 1px solid var(--rd-line);
+    color: var(--rd-text);
+}
+
+html.fi .driver-scan-panel {
+    max-width: 52rem;
+}
+
+html.fi .driver-scan-panel .psd-status {
+    display: inline-flex;
+    padding: .35rem .6rem;
+    background: var(--rd-brand-wash);
+    border: 1px solid var(--rd-line);
+    border-radius: 99px;
+    color: var(--rd-brand-bright);
+    font-size: .78rem;
+    font-weight: 700;
+}
+
+html.fi .driver-scan-panel label {
+    margin-bottom: -.55rem;
+    color: var(--rd-text);
+    font-size: .82rem;
+    font-weight: 650;
+}
+
+html.fi .driver-scan-token,
+html.fi .driver-scan-panel .psd-select {
+    width: 100%;
+    min-width: 0;
+    min-height: 2.9rem !important;
+    padding: .65rem .8rem;
+    background: var(--rd-surface) !important;
+    border: 1px solid var(--rd-line) !important;
+    border-radius: .45rem !important;
+    color: var(--rd-text) !important;
+}
+
+html.fi #qr-reader,
+html.fi #psd-reader {
+    width: min(100%, 22.5rem);
+    margin: .25rem auto;
+    overflow: hidden;
+    border-radius: .55rem;
+}
+
+html.fi .passenger-trip-booking-intro {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+html.fi .passenger-trip-booking-intro > div {
+    min-width: 0;
+}
+
+html.fi .passenger-trip-booking-intro p {
+    margin: .3rem 0 0;
+    color: var(--rd-muted);
+    line-height: 1.55;
+}
+
+html.fi .ticket-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+    align-items: stretch;
+    gap: 1rem;
+}
+
+html.fi .ticket-grid > div,
+html.fi .ticket-grid .psd-hang {
+    min-width: 0;
+    max-width: 100%;
+}
+
+html.fi .ticket-grid .psd-flip {
+    width: 100%;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    border-radius: .7rem;
+}
+
+html.fi .ticket-actions {
+    justify-content: center;
+    margin: .6rem 0 0;
+}
+
+html.fi .tracking-trip-list {
+    display: grid;
+    gap: 1rem;
+}
+
+html.fi .tracking-trip-card {
+    min-width: 0;
+}
+
+html.fi .tracking-route-progress {
+    position: relative;
+    height: 4.5rem;
+    margin-inline: clamp(.75rem, 5vw, 2rem);
+}
+
+html.fi .tracking-route-track {
+    position: absolute;
+    inset: auto 0 .6rem;
+    border-top: 2px solid var(--rd-brand-bright);
+    opacity: .7;
+}
+
+html.fi .tracking-route-progress > div:last-child {
+    max-width: 4.5rem;
+    z-index: 1;
+}
+
+html.fi .tracking-station-list {
+    display: flex;
+    gap: .75rem;
+    margin: 0;
+    padding: .25rem 0 .65rem;
+    overflow-x: auto;
+    list-style: none;
+    color: var(--rd-muted);
+    font-size: .75rem;
+    white-space: nowrap;
+}
+
+html.fi .tracking-station-list li {
+    flex: 0 0 auto;
+}
+
+html.fi .driver-skit-preview-section [x-data] {
+    min-width: 0;
+}
+
+html.fi .driver-skit-preview {
+    width: min(100%, 27.5rem);
+    margin-inline: auto;
+    transform-origin: center;
+    transition: transform .2s ease;
+}
+
+html.fi .driver-skit-controls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .8rem 1rem;
+    margin-top: 1rem;
+}
+
+html.fi .driver-skit-controls label {
+    display: grid;
+    gap: .35rem;
+    min-width: 0;
+    color: var(--rd-muted);
+    font-size: .82rem;
+}
+
+html.fi .driver-skit-controls input[type="range"] {
+    width: 100%;
+    accent-color: var(--rd-brand-bright);
+}
+
+html.fi .driver-skit-controls .driver-skit-lights {
+    display: flex;
+    align-items: center;
+}
+
+html.fi .depot-widget-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 12.5rem), 1fr));
+    gap: .75rem;
+}
+
+html.fi .depot-widget-card {
+    min-width: 0;
+    padding: .8rem;
+    background: var(--rd-surface);
+    border: 1px solid var(--rd-line);
+    border-radius: .55rem;
+    color: var(--rd-text);
+    text-align: center;
+}
+
+html.fi .dp-arrow {
+    display: inline-grid;
+    width: 2.35rem;
+    height: 2.35rem;
+    place-items: center;
+    background: var(--rd-surface);
+    border: 1px solid var(--rd-line);
+    border-radius: .45rem;
+    color: var(--rd-text);
+    cursor: pointer;
+}
+
+html.fi .dp-arrow:hover,
+html.fi .dp-item.is-sel {
+    border-color: var(--rd-brand-bright);
+}
+
+html.fi .dp-rail {
+    display: flex;
+    gap: .65rem;
+    padding: .25rem .15rem .75rem;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scroll-snap-type: x proximity;
+}
+
+html.fi .dp-item {
+    flex: 0 0 min(12rem, 72vw);
+    display: grid;
+    justify-items: center;
+    gap: .3rem;
+    padding: .65rem;
+    background: var(--rd-surface);
+    border: 1px solid var(--rd-line);
+    border-radius: .55rem;
+    color: var(--rd-text);
+    cursor: pointer;
+    scroll-snap-align: start;
+}
+
+html.fi .dp-badge {
+    color: var(--rd-brand-bright);
+    font-size: .75rem;
+}
+
+html.fi .dp-info {
+    margin-top: .8rem;
+    padding: .8rem .9rem;
+    background: var(--rd-surface);
+    border-left: 2px solid var(--rd-brand-bright);
+    border-radius: .35rem;
+    color: var(--rd-text);
+    line-height: 1.55;
+}
+
+@media (max-width: 760px) {
+    html.fi .chatbot-analytics-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    html.fi .passenger-trip-booking-intro {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    html.fi .passenger-trip-booking-intro > :first-child {
+        width: min(100%, 10rem);
+        align-self: center;
+    }
+
+    html.fi .driver-scan-actions > .btn {
+        flex: 1 1 100% !important;
+    }
+}
+
+@media (max-width: 520px) {
+    html.fi .driver-skit-controls {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    html.fi .draft-action-group > *,
+    html.fi .manifest-board-actions > * {
+        flex: 1 1 100%;
+    }
+
+    html.fi .tracking-route-progress {
+        margin-inline: .5rem;
+    }
+}
+
+/* No-script fallback while the root route navigates directly to the existing portal. */
+body.psd-site main.pz-entry-fallback {
+    box-sizing: border-box;
+    display: grid;
+    width: 100%;
+    max-width: none;
+    min-height: 100svh;
+    margin: 0;
+    padding: 1rem;
+    place-items: center;
+}
+
+.pz-entry-card {
+    box-sizing: border-box;
+    width: min(100%, 34rem);
+    padding: clamp(1.5rem, 5vw, 3rem);
+    border: 1px solid var(--rd-line);
+    border-radius: 1.25rem;
+    background: var(--rd-panel);
+    color: var(--rd-text);
+    text-align: center;
+    box-shadow: var(--rd-shadow);
+}
+
+.pz-entry-card > img { width: 4rem; height: 4rem; object-fit: contain; }
+.pz-entry-eyebrow {
+    margin: 1rem 0 .6rem;
+    color: var(--rd-brand-bright);
+    font-size: .72rem;
+    font-weight: 750;
+    letter-spacing: .15em;
+}
+.pz-entry-card h1 { margin: 0; font-size: clamp(1.6rem, 5vw, 2.25rem); line-height: 1.2; }
+.pz-entry-card > p:not(.pz-entry-eyebrow) { color: var(--rd-muted); line-height: 1.5; }
+.pz-entry-card nav { display: flex; flex-wrap: wrap; justify-content: center; gap: .65rem; margin-top: 1.25rem; }
+
+/* Secondary public pages use the same compact transit navigation and surfaces. */
+body.psd-site .pub-nav {
+    position: relative;
+    z-index: 20;
+    width: min(calc(100% - 2rem), 1440px);
+    min-height: 4.25rem;
+    margin: 1rem auto 1.25rem;
+    padding: .55rem .8rem .55rem 1rem;
+    border: 1px solid var(--rd-line);
+    border-radius: 1rem;
+    background: var(--rd-panel);
+    box-shadow: var(--rd-shadow);
+}
+
+body.psd-site .pub-nav .pz-brand { flex: 0 0 auto; }
+
+body.psd-site .pub-nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: .4rem;
+    min-width: 0;
+    margin-left: auto;
+}
+
+body.psd-site .pub-nav-links .pz-link {
+    display: inline-flex;
+    min-height: 2.45rem;
+    align-items: center;
+    padding: .45rem .7rem;
+    border: 1px solid transparent;
+    border-radius: .65rem;
+    color: var(--rd-muted);
+    font-size: .86rem;
+    font-weight: 650;
+    text-decoration: none;
+    transition: background-color .18s ease, color .18s ease, border-color .18s ease;
+}
+
+body.psd-site .pub-nav-links .pz-link:hover,
+body.psd-site .pub-nav-links .pz-link[aria-current="page"] {
+    border-color: var(--rd-line);
+    background: var(--rd-brand-wash);
+    color: var(--rd-text);
+}
+
+body.psd-site .pub-nav-links .pz-ico {
+    min-height: 2.45rem;
+    padding: .45rem .7rem;
+    border: 1px solid var(--rd-line);
+    border-radius: .65rem;
+    background: var(--rd-raised);
+    color: var(--rd-text);
+    font-size: .82rem;
+    font-weight: 650;
+}
+
+body.psd-site main.pub-wrap {
+    width: min(calc(100% - 2rem), 1440px);
+    max-width: 1440px;
+    margin-inline: auto;
+    padding: .5rem 0 2rem;
+}
+
+body.psd-site .pub-footer {
+    width: min(calc(100% - 2rem), 1440px);
+    margin: 0 auto;
+    padding: 1.2rem .25rem 2rem;
+    color: var(--rd-muted);
+    font-size: .8rem;
+    line-height: 1.55;
+    text-align: center;
+}
+
+body.psd-site #psd-offline {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    width: min(calc(100% - 2rem), 70rem);
+    max-width: 70rem;
+    padding: clamp(1rem, 3vw, 2rem) 0 3rem;
+}
+
+body.psd-site #psd-offline > :is(h1, p) {
+    grid-column: 1 / -1;
+    margin: 0;
+}
+
+body.psd-site #psd-offline > h1 {
+    color: var(--rd-text);
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+    letter-spacing: -.035em;
+}
+
+body.psd-site #psd-offline > p {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .65rem;
+    color: var(--rd-muted);
+    line-height: 1.5;
+}
+
+body.psd-site #psd-offline > p a { color: var(--rd-brand-bright); }
+
+body.psd-site #psd-offline > .psd-glass {
+    display: grid;
+    align-content: start;
+    gap: .65rem;
+    background: var(--rd-panel);
+    border-color: var(--rd-line);
+    border-radius: .85rem;
+    box-shadow: var(--rd-shadow);
+    color: var(--rd-text);
+}
+
+body.psd-site #psd-offline :is(input, select) {
+    width: 100%;
+    min-width: 0;
+    min-height: 2.8rem;
+    padding: .65rem .8rem;
+    border: 1px solid var(--rd-line);
+    border-radius: .55rem;
+    background: var(--rd-surface);
+    color: var(--rd-text);
+}
+
+body.psd-site #psd-offline :is(label, h2) {
+    margin: .2rem 0;
+    color: var(--rd-text);
+    font-size: .9rem;
+    font-weight: 700;
+}
+
+body.psd-site #psd-offline .psd-btn {
+    min-height: 2.7rem;
+    border: 1px solid var(--rd-brand);
+    border-radius: .55rem;
+    background: var(--rd-brand);
+    color: #fff !important;
+    font-weight: 700;
+}
+
+@media (max-width: 760px) {
+    body.psd-site .pub-nav { align-items: flex-start; flex-direction: column; gap: .6rem; }
+    body.psd-site .pub-nav-links { justify-content: flex-start; margin-left: 0; }
+    body.psd-site #psd-offline { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 480px) {
+    body.psd-site .pub-nav { width: calc(100% - 1rem); padding: .7rem; }
+    body.psd-site .pub-nav-links { width: 100%; gap: .3rem; }
+    body.psd-site .pub-nav-links .pz-link,
+    body.psd-site .pub-nav-links .pz-ico { min-height: 2.3rem; padding-inline: .55rem; font-size: .78rem; }
+    body.psd-site main.pub-wrap,
+    body.psd-site .pub-footer,
+    body.psd-site #psd-offline { width: calc(100% - 1rem); }
+}
+
+/* The step index is a real layout element so it cannot collide with its heading. */
+body.psd-site .pz-steps li {
+    display: grid;
+    align-content: start;
+    justify-items: start;
+    gap: .45rem;
+    min-width: 0;
+    padding: clamp(1.05rem, 2vw, 1.4rem);
+    overflow: hidden;
+}
+
+body.psd-site .pz-steps li::before { content: none !important; display: none !important; }
+
+body.psd-site .pz-steps .pz-step-number {
+    display: inline-grid;
+    min-width: 2.65rem;
+    min-height: 1.7rem;
+    place-items: center;
+    padding: .15rem .45rem;
+    border: 1px solid rgba(108, 207, 239, .32);
+    border-radius: 999px;
+    background: rgba(69, 171, 211, .13);
+    color: #85DDF5;
+    font-size: .74rem;
+    font-variant-numeric: tabular-nums;
+    font-weight: 800;
+    letter-spacing: .12em;
+    line-height: 1;
+}
+
+body.psd-site .pz-steps .pz-step-title {
+    display: block;
+    margin: 0;
+    color: var(--rd-text);
+    font-size: 1rem;
+    line-height: 1.3;
+}
+
+body.psd-site .pz-steps .pz-step-copy {
+    display: block;
+    max-width: 36ch;
+    color: var(--rd-muted);
+    font-size: .87rem;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+}
+
+/* Station detail cards always sit on a pale route surface in both themes. Keep
+   labels, fare chips, and explanatory text dark against that fixed surface. */
+body.psd-site .pz-stinfo {
+    color: var(--rd-route-text) !important;
+}
+
+body.psd-site .pz-stinfo :is(h4, .trip) {
+    color: var(--rd-route-text) !important;
+}
+
+body.psd-site .pz-stinfo p,
+body.psd-site .pz-stinfo .pz-hintline {
+    color: var(--rd-route-muted) !important;
+}
+
+body.psd-site .pz-stinfo .tag {
+    background: #FFFFFF;
+    border-color: rgba(41, 75, 117, .28);
+    color: #294B75 !important;
+}
+
+/* Safe centering keeps short auth panels centered while tall forms start at the
+   top of the scroll area instead of being centered partly outside the viewport. */
+html.fi .fi-simple-layout {
+    display: grid !important;
+    place-items: safe center;
+    box-sizing: border-box;
+    min-height: 100vh !important;
+    min-height: 100svh !important;
+    height: auto !important;
+    overflow-x: clip;
+    overflow-y: auto;
+    padding: max(1rem, env(safe-area-inset-top)) 1rem max(1rem, env(safe-area-inset-bottom)) !important;
+}
+
+html.fi .fi-simple-main {
+    min-width: 0;
+    margin-block: 0 !important;
+    animation: none !important;
+    transform: none !important;
+}
+
+@media (max-height: 760px) {
+    html.fi .fi-simple-layout {
+        align-content: start;
+        padding-block: max(.75rem, env(safe-area-inset-top)) !important;
+    }
+}
+
+/* FINAL PASADA MOBILITY SYSTEM — quiet transit graphics and stronger page rhythm. */
+html.fi,
+body.psd-site {
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Remove the animated illustrated landscape/train. Live trip controls remain intact. */
+body.psd-site .pz-scene,
+html.fi .pz-scene { display: none !important; }
+
+html.fi .fi-simple-layout {
+    position: relative;
+    isolation: isolate;
+    overflow-x: clip;
+    background:
+        radial-gradient(ellipse at 14% 20%, rgba(65, 107, 152, .17), transparent 38%),
+        radial-gradient(ellipse at 88% 78%, rgba(79, 148, 168, .12), transparent 32%),
+        linear-gradient(145deg, var(--rd-page), var(--rd-surface)) !important;
+}
+
+html.fi .fi-simple-layout::before {
+    position: fixed;
+    z-index: -1;
+    inset: 0;
+    pointer-events: none;
+    background-image: radial-gradient(rgba(84, 127, 175, .16) 1px, transparent 1px);
+    background-size: 26px 26px;
+    mask-image: linear-gradient(115deg, #000 0%, transparent 42%, transparent 70%, #000 100%);
+    content: "";
+}
+
+html.fi .fi-simple-main-ctn { padding: clamp(.75rem, 3vw, 2.5rem); }
+
+html.fi .fi-simple-main {
+    width: min(100%, 72rem) !important;
+    max-width: 72rem !important;
+    margin: 0 !important;
+    padding: clamp(1.25rem, 3vw, 2.5rem) !important;
+    overflow: visible !important;
+    background: var(--rd-panel) !important;
+    border: 1px solid var(--rd-line) !important;
+    border-top: 3px solid var(--rd-brand) !important;
+    border-radius: 1.25rem !important;
+    box-shadow: 0 28px 80px rgba(8, 22, 40, .18) !important;
+}
+
+html.fi .fi-simple-page { padding: 0 !important; }
+
+html.fi .fi-simple-main .fi-simple-page {
+    min-width: 0;
+    overflow: visible;
+    padding: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+html.fi .fi-simple-page > section {
+    display: grid !important;
+    grid-template-columns: minmax(15rem, .85fr) minmax(22rem, 1fr);
+    grid-template-areas:
+        "heading form"
+        "tools form"
+        "roles form"
+        "story form";
+    align-items: start;
+    column-gap: clamp(2rem, 5vw, 5rem) !important;
+    row-gap: 1.15rem !important;
+}
+
+html.fi .fi-simple-page > section > .fi-simple-header {
+    grid-area: heading;
+    align-items: flex-start !important;
+    text-align: left;
+}
+
+html.fi .fi-simple-header .fi-logo,
+html.fi .fi-simple-header img {
+    align-self: flex-start;
+    margin-inline: 0 !important;
+}
+
+html.fi .fi-simple-header .fi-logo img {
+    box-shadow: none !important;
+}
+
+html.fi .fi-simple-header-heading {
+    margin-top: .8rem !important;
+    color: var(--rd-text) !important;
+    font-size: clamp(2rem, 4vw, 2.8rem) !important;
+    font-weight: 780 !important;
+    letter-spacing: -.045em !important;
+    line-height: 1.04 !important;
+    text-align: left !important;
+}
+
+html.fi .fi-simple-header-subheading {
+    max-width: 34ch;
+    color: var(--rd-muted) !important;
+    font-size: .98rem !important;
+    line-height: 1.6 !important;
+    text-align: left !important;
+}
+
+html.fi .fi-simple-page > section > .pb-auth-tools { grid-area: tools; }
+html.fi .fi-simple-page > section > .pb-roles { grid-area: roles; }
+html.fi .fi-simple-page > section > .pb-auth-story { grid-area: story; }
+
+html.fi .pb-auth-tools {
+    justify-content: flex-start !important;
+    margin: .1rem 0 0 !important;
+}
+
+html.fi .pb-auth-tools > a {
+    min-height: 2.75rem;
+    display: inline-flex;
+    align-items: center;
+    color: var(--rd-brand-bright) !important;
+    font-weight: 680;
+}
+
+html.fi .pb-auth-tools > span { display: flex; gap: .5rem; margin-left: auto; }
+
+html.fi .pb-auth-tools .pb-icon {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    border-radius: .7rem;
+    background: var(--rd-surface);
+    border: 1px solid var(--rd-line);
+    color: var(--rd-text);
+    box-shadow: none;
+}
+
+html.fi .pb-roles {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr);
+    gap: .55rem !important;
+    margin: 0 !important;
+}
+
+html.fi .pb-role {
+    display: flex !important;
+    justify-content: flex-start !important;
+    gap: .8rem !important;
+    min-height: 3.9rem !important;
+    padding: .45rem .85rem !important;
+    border: 1px solid var(--rd-line) !important;
+    border-radius: .75rem !important;
+    background: var(--rd-surface) !important;
+    color: var(--rd-text) !important;
+    font-size: .92rem !important;
+    font-weight: 680 !important;
+}
+
+html.fi .pb-role img {
+    display: block !important;
+    flex: 0 0 2.6rem;
+    width: 2.6rem !important;
+    height: 2.6rem !important;
+    padding: .35rem;
+    border-radius: .65rem;
+    background: var(--rd-panel);
+    object-fit: contain;
+}
+
+html.fi .pb-role[aria-current="true"] {
+    border-color: var(--rd-brand-bright) !important;
+    background: var(--rd-brand-wash) !important;
+    box-shadow: inset 3px 0 0 var(--rd-brand-bright) !important;
+}
+
+html.fi .pb-role:hover { transform: translateX(2px) !important; }
+
+html.fi .pb-auth-story {
+    position: relative;
+    min-width: 0;
+    margin-top: .25rem;
+    padding: 1.15rem 1.2rem 1.05rem;
+    overflow: hidden;
+    border: 1px solid var(--rd-line);
+    border-radius: .9rem;
+    background: linear-gradient(135deg, var(--rd-brand-wash), var(--rd-surface));
+}
+
+html.fi .pb-auth-story::after {
+    position: absolute;
+    right: -2.5rem;
+    bottom: -3.2rem;
+    width: 9rem;
+    height: 9rem;
+    border: 1px solid color-mix(in srgb, var(--rd-brand-bright) 35%, transparent);
+    border-radius: 50%;
+    box-shadow: 0 0 0 1.2rem color-mix(in srgb, var(--rd-brand-bright) 8%, transparent), 0 0 0 2.4rem color-mix(in srgb, var(--rd-brand-bright) 6%, transparent);
+    content: "";
+}
+
+html.fi .pb-auth-story-kicker {
+    color: var(--rd-brand-bright);
+    font-size: .68rem;
+    font-weight: 800;
+    letter-spacing: .16em;
+}
+
+html.fi .pb-auth-story p {
+    max-width: 28ch;
+    margin: .55rem 0 1rem;
+    color: var(--rd-text);
+    font-size: 1.07rem;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+html.fi .pb-auth-route {
+    display: flex;
+    align-items: center;
+    width: 78%;
+    margin: .35rem 0 .75rem;
+}
+
+html.fi .pb-auth-route i {
+    width: .7rem;
+    height: .7rem;
+    flex: 0 0 .7rem;
+    border: 2px solid var(--rd-brand-bright);
+    border-radius: 50%;
+    background: var(--rd-panel);
+}
+
+html.fi .pb-auth-route i:first-child { background: var(--rd-brand); }
+html.fi .pb-auth-route i:last-child { background: #4F9A82; border-color: #4F9A82; }
+html.fi .pb-auth-route span { height: 2px; flex: 1; background: var(--rd-brand-bright); opacity: .55; }
+
+html.fi .pb-auth-story small {
+    display: block;
+    position: relative;
+    z-index: 1;
+    color: var(--rd-muted);
+    font-size: .72rem;
+    line-height: 1.5;
+}
+
+html.fi .fi-simple-header .fi-logo img { box-shadow: none !important; }
+
+html.fi .fi-simple-page > section > form {
+    grid-area: form;
+    align-self: center;
+    min-width: 0;
+    margin: 0 !important;
+    padding: clamp(1.15rem, 2.5vw, 2rem) !important;
+    border: 1px solid var(--rd-line);
+    border-radius: 1rem;
+    background: var(--rd-surface);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.05);
+}
+
+html.fi .fi-simple-page form .fi-fo-field-wrp { margin-bottom: 1.1rem; }
+html.fi .fi-simple-page form .fi-fo-field-wrp-label { font-size: .86rem; }
+html.fi .fi-simple-page form .fi-input-wrp { min-height: 3.15rem; border-radius: .65rem !important; }
+html.fi .fi-simple-page form .fi-input-wrp input { min-height: 3rem; padding-inline: .9rem; }
+html.fi .fi-simple-page form .fi-btn { min-height: 3.1rem; border-radius: .65rem !important; }
+
+@media (max-width: 780px) {
+    html.fi .fi-simple-main-ctn { padding: .85rem; }
+    html.fi .fi-simple-main { padding: 1.15rem !important; border-radius: 1rem !important; }
+    html.fi .fi-simple-page > section {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "heading" "tools" "roles" "form" "story";
+        row-gap: .9rem !important;
+    }
+    html.fi .fi-simple-header-heading { margin-top: .5rem !important; font-size: 2rem !important; }
+    html.fi .fi-simple-page > section > form { padding: 1rem !important; }
+    html.fi .pb-roles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    html.fi .pb-role { flex-direction: column !important; justify-content: center !important; gap: .35rem !important; padding: .55rem .25rem !important; font-size: .75rem !important; text-align: center; }
+    html.fi .pb-role img { flex-basis: 2.25rem; width: 2.25rem !important; height: 2.25rem !important; }
+    html.fi .pb-auth-story { display: none; }
+}
+
+/* Unified clean surfaces for the public portal and Filament resources. */
+body.psd-site {
+    position: relative;
+    isolation: isolate;
+    background:
+        radial-gradient(ellipse at 10% 0%, var(--rd-brand-wash), transparent 36%),
+        radial-gradient(ellipse at 92% 44%, rgba(79, 148, 168, .08), transparent 28%),
+        var(--rd-page) !important;
+    color: var(--rd-text);
+}
+
+body.psd-site::before,
+body.psd-site::after {
+    position: fixed;
+    z-index: 0;
+    width: clamp(22rem, 38vw, 42rem);
+    aspect-ratio: 1;
+    pointer-events: none;
+    border-radius: 50%;
+    filter: blur(72px);
+    content: "";
+}
+
+body.psd-site::before {
+    top: -18rem;
+    left: -14rem;
+    background: radial-gradient(circle, color-mix(in srgb, var(--rd-brand-bright) 25%, transparent), transparent 70%);
+    animation: pasada-page-orbit 34s ease-in-out infinite alternate;
+}
+
+body.psd-site::after {
+    right: -18rem;
+    bottom: -20rem;
+    background: radial-gradient(circle, rgba(67, 166, 183, .17), transparent 72%);
+    animation: pasada-page-orbit 42s ease-in-out -17s infinite alternate-reverse;
+}
+
+body.psd-site > :not(.pz-scene) { position: relative; z-index: 1; }
+
+@keyframes pasada-page-orbit {
+    0% { transform: translate3d(-2vw, -1vh, 0) scale(.86); }
+    30% { transform: translate3d(35vw, 12vh, 0) scale(1.08); }
+    65% { transform: translate3d(63vw, -3vh, 0) scale(.96); }
+    100% { transform: translate3d(22vw, 28vh, 0) scale(1.13); }
+}
+
+body.psd-site .pz-nav {
+    backdrop-filter: blur(18px) saturate(125%) !important;
+    box-shadow: 0 12px 30px rgba(11, 28, 48, .12) !important;
+}
+
+/* Gentle light movement adds depth without introducing another moving train. */
+html.fi .fi-simple-layout::after {
+    position: fixed;
+    z-index: -1;
+    top: 7vh;
+    right: 7vw;
+    width: clamp(15rem, 34vw, 34rem);
+    aspect-ratio: 1;
+    pointer-events: none;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(92, 160, 218, .2), rgba(83, 188, 192, .08) 40%, transparent 70%);
+    filter: blur(28px);
+    animation: pasada-light-drift 18s ease-in-out infinite alternate;
+    content: "";
+}
+
+body.psd-site .pz-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+}
+
+body.psd-site .pz-hero > * {
+    position: relative;
+    z-index: 1;
+}
+
+body.psd-site .pz-hero::before {
+    display: block !important;
+    position: absolute;
+    z-index: 0;
+    top: -9rem;
+    left: 7%;
+    width: clamp(24rem, 52vw, 56rem);
+    height: clamp(24rem, 52vw, 46rem);
+    pointer-events: none;
+    border-radius: 50%;
+    background: radial-gradient(ellipse, rgba(100, 167, 224, .29), rgba(77, 178, 187, .12) 42%, transparent 72%);
+    filter: blur(52px);
+    animation: pasada-light-drift 23s ease-in-out infinite alternate;
+    content: "";
+}
+
+body.psd-site .pz-hero::after {
+    position: absolute;
+    z-index: 0;
+    top: 5%;
+    right: 1%;
+    width: clamp(17rem, 32vw, 35rem);
+    height: clamp(19rem, 35vw, 38rem);
+    pointer-events: none;
+    border-radius: 50%;
+    background: radial-gradient(ellipse, rgba(87, 141, 200, .17), rgba(77, 178, 187, .08) 44%, transparent 72%);
+    filter: blur(56px);
+    animation: pasada-light-drift 29s ease-in-out -8s infinite alternate-reverse;
+    content: "";
+}
+
+body.psd-site .pz-portal {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(145deg, color-mix(in srgb, var(--rd-surface) 95%, var(--rd-brand)), var(--rd-surface)) !important;
+    border-color: color-mix(in srgb, var(--rd-brand-bright) 24%, var(--rd-line)) !important;
+}
+
+body.psd-site .pz-portal::before {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--rd-brand-bright), transparent);
+    opacity: .8;
+    content: "";
+}
+
+body.psd-site .pz-stat {
+    position: relative;
+    overflow: hidden;
+    transition: transform .24s ease, border-color .24s ease, background-color .24s ease;
+}
+
+body.psd-site .pz-stat::after {
+    position: absolute;
+    top: -2.8rem;
+    right: -2.4rem;
+    width: 6.5rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle, color-mix(in srgb, var(--rd-brand-bright) 18%, transparent), transparent 70%);
+    content: "";
+}
+
+body.psd-site .pz-stat:hover {
+    transform: translateY(-3px);
+    border-color: color-mix(in srgb, var(--rd-brand-bright) 50%, var(--rd-line));
+}
+
+body.psd-site .pz-card {
+    position: relative;
+    overflow: hidden;
+    transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+}
+
+body.psd-site .pz-card:hover {
+    transform: translateY(-3px);
+    border-color: color-mix(in srgb, var(--rd-brand-bright) 42%, var(--rd-line));
+    box-shadow: 0 16px 34px rgba(4, 16, 32, .18) !important;
+}
+
+body.psd-site .pz-row { transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease; }
+body.psd-site .pz-row:hover { transform: translateY(-1px); }
+
+/* Admin dashboard: a control-room hierarchy built from the existing live widgets. */
+html.fi .fi-dashboard-page .fi-header {
+    position: relative;
+    min-height: 7.5rem;
+    align-items: center;
+    margin-bottom: 1.4rem;
+    padding: clamp(1.25rem, 2.4vw, 2rem) !important;
+    overflow: hidden;
+    border: 1px solid var(--rd-line);
+    border-radius: 1rem;
+    background:
+        radial-gradient(ellipse at 88% 20%, color-mix(in srgb, var(--rd-brand-bright) 23%, transparent), transparent 42%),
+        linear-gradient(112deg, var(--rd-surface), var(--rd-panel)) !important;
+}
+
+html.fi .fi-dashboard-page .fi-header::after {
+    position: absolute;
+    right: 1.5rem;
+    bottom: 1.25rem;
+    color: var(--rd-muted);
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    content: "PASADA  /  OPERATIONS OVERVIEW";
+}
+
+html.fi .fi-dashboard-page > .fi-wi {
+    grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
+    align-items: start;
+    gap: 1rem !important;
+}
+
+html.fi .fi-dashboard-page > .fi-wi > .fi-wi-widget {
+    min-width: 0;
+    grid-column: span 12 / span 12 !important;
+}
+
+html.fi .fi-dashboard-page > .fi-wi > .fi-wi-widget:nth-child(4),
+html.fi .fi-dashboard-page > .fi-wi > .fi-wi-widget:nth-child(5) {
+    grid-column: span 6 / span 6 !important;
+}
+
+html.fi .fi-dashboard-page .fi-wi-stats-overview-header-heading {
+    color: var(--rd-muted) !important;
+    font-size: .72rem !important;
+    font-weight: 780 !important;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+}
+
+html.fi .fi-dashboard-page .fi-wi-stats-overview-stats-ctn { gap: .8rem !important; }
+
+html.fi .fi-dashboard-page .fi-wi-stats-overview-stat {
+    min-height: 8.3rem;
+    padding: 1rem 1.15rem 1.2rem;
+    background: linear-gradient(145deg, var(--rd-panel), var(--rd-surface)) !important;
+}
+
+html.fi .fi-dashboard-page .fi-wi-stats-overview-stat-icon {
+    display: grid;
+    width: 2.35rem;
+    height: 2.35rem;
+    place-items: center;
+    border: 1px solid var(--rd-line);
+    border-radius: .7rem;
+    background: var(--rd-brand-wash);
+    color: var(--rd-brand-bright) !important;
+}
+
+html.fi .fi-dashboard-page .fi-wi-widget > .fi-section,
+html.fi .fi-dashboard-page .fi-wi-widget > .fi-ta-ctn {
+    border: 1px solid var(--rd-line) !important;
+    border-radius: .9rem !important;
+    box-shadow: 0 10px 26px rgba(4, 16, 32, .1) !important;
+}
+
+html.fi .fi-dashboard-page .dp-item {
+    flex-basis: min(14rem, 76vw);
+    gap: .55rem;
+    padding: .85rem;
+    border-radius: .75rem;
+    background: linear-gradient(160deg, var(--rd-surface), var(--rd-panel));
+    transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+
+html.fi .fi-dashboard-page .dp-item:hover,
+html.fi .fi-dashboard-page .dp-item.is-sel {
+    transform: translateY(-2px);
+    border-color: var(--rd-brand-bright);
+    box-shadow: 0 10px 22px rgba(4, 16, 32, .16);
+}
+
+html.fi .fi-dashboard-page .dp-item .psd-skit { max-height: 7.5rem; }
+html.fi .fi-dashboard-page .dp-info { border-radius: .65rem; }
+html.fi .fi-dashboard-page .fi-ta-content { border-radius: 0 0 .9rem .9rem; }
+
+@media (max-width: 780px) {
+    html.fi .fi-dashboard-page > .fi-wi { grid-template-columns: minmax(0, 1fr) !important; }
+    html.fi .fi-dashboard-page > .fi-wi > .fi-wi-widget:nth-child(n) { grid-column: 1 / -1 !important; }
+    html.fi .fi-dashboard-page .fi-header::after { position: static; margin-top: .5rem; }
+}
+
+@keyframes pasada-light-drift {
+    0% { transform: translate3d(-3%, -2%, 0) scale(.94); }
+    50% { transform: translate3d(4%, 3%, 0) scale(1.05); }
+    100% { transform: translate3d(-1%, 6%, 0) scale(.98); }
+}
+
+body.psd-site :is(.pz-card, .pz-glass, .pb-card, .psd-glass, .psd-glass-card, .glass) {
+    border-color: var(--rd-line) !important;
+    border-radius: .9rem !important;
+    box-shadow: 0 8px 24px rgba(11, 28, 48, .08) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+html.fi .fi-sidebar {
+    box-shadow: 5px 0 22px rgba(11, 28, 48, .08) !important;
+}
+
+html.fi .fi-sidebar-item-button { border-radius: .6rem !important; }
+html.fi .fi-sidebar-item.fi-active > .fi-sidebar-item-button,
+html.fi .fi-sidebar-item-button[aria-current="page"] { box-shadow: inset 3px 0 0 var(--rd-brand-bright) !important; }
+
+html.fi :is(.fi-ta-ctn, .fi-section, .fi-wi-stats-overview-stat) {
+    border-radius: .85rem !important;
+}
+
+html.fi .fi-ta-content { overscroll-behavior-x: contain; }
+html.fi .fi-ta-table { min-width: 38rem; }
+html.fi :is(.fi-dropdown-panel, .fi-modal-window, .fi-modal-slide-over-window) { border-radius: 1rem !important; }
+
+@media (max-width: 640px) {
+    html.fi .fi-main { padding-inline: .8rem !important; }
+    html.fi .fi-header { align-items: flex-start; flex-direction: column; }
+    html.fi .fi-header-actions-ctn { width: 100%; flex-wrap: wrap; }
+    html.fi .fi-ta-header-toolbar { align-items: stretch; flex-direction: column; }
+    html.fi .fi-ta-search-field { max-width: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html.fi .fi-simple-layout::after,
+    body.psd-site::before,
+    body.psd-site::after,
+    body.psd-site .pz-hero::before,
+    body.psd-site .pz-hero::after { animation: none !important; }
+    html.fi *,
+    body.psd-site * {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+/* Final light-leak pass: let the blue/cyan flare cross every screen behind UI. */
+body.psd-site::before,
+body.psd-site::after,
+body.psd-site .pz-hero::before,
+body.psd-site .pz-hero::after,
+html.fi .fi-simple-layout::after { display: none !important; }
+
+.pz-ambient-light {
+    width: clamp(28rem, 48vw, 58rem);
+    filter: blur(clamp(48px, 7vw, 92px));
+    mix-blend-mode: screen;
+    opacity: .78;
+}
+
+.pz-ambient-light--blue {
+    background:
+        radial-gradient(ellipse at 48% 45%, rgba(109, 183, 255, .48) 0%, rgba(72, 135, 199, .25) 28%, transparent 70%),
+        radial-gradient(ellipse at 30% 65%, rgba(62, 115, 185, .23), transparent 68%);
+}
+
+.pz-ambient-light--cyan {
+    width: clamp(25rem, 42vw, 50rem);
+    background:
+        radial-gradient(ellipse at 48% 50%, rgba(86, 218, 231, .34) 0%, rgba(55, 145, 190, .2) 30%, transparent 70%),
+        radial-gradient(ellipse at 65% 34%, rgba(115, 161, 231, .2), transparent 68%);
+}
+
+.pz-ambient-light::before,
+.pz-ambient-light::after {
+    position: absolute;
+    display: block;
+    pointer-events: none;
+    border-radius: 50%;
+    content: "";
+}
+
+.pz-ambient-light::before {
+    top: 28%;
+    left: -26%;
+    width: 155%;
+    height: 25%;
+    background: linear-gradient(90deg, transparent 5%, rgba(113, 186, 255, .02) 28%, rgba(117, 199, 255, .29) 49%, rgba(100, 205, 228, .1) 62%, transparent 92%);
+    filter: blur(32px);
+    transform: rotate(-27deg);
+    animation: pasada-leak-shimmer 9s ease-in-out infinite alternate;
+}
+
+.pz-ambient-light::after {
+    top: 4%;
+    left: 15%;
+    width: 70%;
+    height: 84%;
+    border: 1px solid rgba(130, 190, 245, .12);
+    background: linear-gradient(115deg, transparent 28%, rgba(128, 185, 238, .1) 50%, transparent 72%);
+    filter: blur(22px);
+    transform: rotate(24deg);
+}
+
+@keyframes pasada-leak-shimmer {
+    0% { opacity: .35; transform: translate3d(-5%, 0, 0) rotate(-31deg) scaleX(.82); }
+    100% { opacity: .95; transform: translate3d(8%, 12%, 0) rotate(-18deg) scaleX(1.08); }
+}
+
+:root[data-theme="light"] .pz-ambient-light,
+html.fi:not(.dark) .pz-ambient-light { opacity: .42; }
+
+@media (prefers-reduced-motion: reduce) {
+    .pz-ambient-light,
+    .pz-ambient-light::before { animation: none !important; }
+}
+
+/* Keep the light layer visible: Filament's page shells must let the body
+   background show through instead of painting an opaque sheet over it. */
+html.fi .fi-body,
+html.fi .fi-layout,
+html.fi .fi-main-ctn,
+html.fi .fi-main {
+    background-color: transparent !important;
+    background-image: none !important;
+}
+
+html.fi .fi-simple-layout {
+    background:
+        radial-gradient(ellipse at 18% 22%, color-mix(in srgb, var(--rd-brand-bright) 17%, transparent), transparent 42%),
+        linear-gradient(135deg, color-mix(in srgb, var(--rd-page) 88%, transparent), color-mix(in srgb, var(--rd-surface) 90%, transparent)) !important;
+}
+
+.pz-ambient-light {
+    filter: blur(clamp(38px, 5vw, 68px));
+    opacity: .98;
+}
+
+.pz-ambient-light--blue {
+    top: 4vh;
+    left: -6vw;
+    background:
+        radial-gradient(ellipse at 48% 44%, rgba(125, 194, 255, .58) 0%, rgba(75, 143, 211, .35) 31%, transparent 71%),
+        radial-gradient(ellipse at 30% 65%, rgba(59, 119, 193, .28), transparent 68%);
+}
+
+.pz-ambient-light--cyan {
+    right: -7vw;
+    bottom: 1vh;
+    background:
+        radial-gradient(ellipse at 48% 50%, rgba(105, 229, 239, .43) 0%, rgba(55, 145, 190, .25) 32%, transparent 71%),
+        radial-gradient(ellipse at 65% 34%, rgba(132, 175, 240, .24), transparent 69%);
+}
+
+.pz-ambient-light::before {
+    filter: blur(21px);
+    background: linear-gradient(90deg, transparent 2%, rgba(113, 186, 255, .06) 25%, rgba(117, 199, 255, .5) 48%, rgba(100, 205, 228, .2) 64%, transparent 96%);
+}
+
+:root[data-theme="light"] .pz-ambient-light,
+html.fi:not(.dark) .pz-ambient-light {
+    mix-blend-mode: multiply;
+    opacity: .32;
+}
+
+:root[data-theme="dark"] .pz-ambient-light,
+html.fi.dark .pz-ambient-light { mix-blend-mode: screen; }
+
+html.fi:not(.dark) :is(.fi-header-heading, .fi-section-header-heading, .fi-ta-cell, .fi-fo-field-wrp-label, .fi-sidebar-item-label) {
+    color: #1D2A3A !important;
+}
+
+html.fi:not(.dark) :is(.fi-header-subheading, .fi-section-description, .fi-fo-field-wrp-helper-text, .fi-ta-header-cell) {
+    color: #53657A !important;
+}
+
+html.fi.dark :is(.fi-header-heading, .fi-section-header-heading, .fi-ta-cell, .fi-fo-field-wrp-label, .fi-sidebar-item-label) {
+    color: #F4F7FB !important;
+}
+
+html.fi.dark :is(.fi-header-subheading, .fi-section-description, .fi-fo-field-wrp-helper-text, .fi-ta-header-cell) {
+    color: #B5C2D2 !important;
+}
+
+html.fi:not(.dark) .fi-simple-main,
+html.fi:not(.dark) .fi-simple-page > section > form { color: #1D2A3A !important; }
+
+html.fi.dark .fi-simple-main,
+html.fi.dark .fi-simple-page > section > form { color: #F4F7FB !important; }
+
+html.fi .fi-dashboard-page .fi-header::after { z-index: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+    .pz-ambient-light,
+    .pz-ambient-light::before { animation: none !important; }
+}

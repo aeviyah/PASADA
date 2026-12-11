@@ -11,8 +11,8 @@
         <form method="post" action="{{ route('two-factor.verify') }}">
             @csrf
             <label for="code">Code</label>
-            <input id="code" name="code" inputmode="numeric" maxlength="6" pattern="\d{6}" required autofocus>
-            @error('code')<p role="alert">{{ $message }}</p>@enderror
+            <input id="code" name="code" type="text" inputmode="numeric" maxlength="6" minlength="6" pattern="[0-9]{6}" autocomplete="one-time-code" aria-label="Six-digit authenticator code" aria-invalid="{{ $errors->has('code') ? 'true' : 'false' }}" aria-describedby="{{ $errors->has('code') ? 'code-error' : '' }}" required autofocus>
+            @error('code')<p id="code-error" class="pz-field-error" role="alert">{{ $message }}</p>@enderror
             <button class="psd-btn" type="submit">Verify</button>
         </form>
     </section>

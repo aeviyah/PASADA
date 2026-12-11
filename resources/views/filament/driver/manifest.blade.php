@@ -22,13 +22,13 @@
             </x-filament::input.wrapper>
             @error('stationId')<p role="alert">{{ $message }}</p>@enderror
 
-            <form wire:submit="board" style="margin-top:12px">
+        <form wire:submit="board" class="manifest-board-form">
                 <label for="code">QR token or TKT- reference</label>
                 <x-filament::input.wrapper>
                     <x-filament::input id="code" wire:model="code" autocomplete="off" />
                 </x-filament::input.wrapper>
                 @error('code')<p role="alert">{{ $message }}</p>@enderror
-                <div style="display:flex;gap:8px;margin-top:8px">
+                <div class="manifest-board-actions">
                     <x-filament::button type="submit" size="xl">Board</x-filament::button>
                     <x-filament::button type="button" size="xl" color="gray" x-data="{}"
                         x-on:click="window.pasadaScan(token => { $wire.set('code', token); $wire.board(); })">Scan with camera</x-filament::button>
@@ -40,8 +40,8 @@
 
     @if($trip)
         <x-filament::section heading="Manifest">
-            <div style="overflow-x:auto">
-                <table style="width:100%;text-align:left">
+            <div class="manifest-table-scroll">
+                <table class="driver-manifest-table">
                     <thead><tr><th>Rider</th><th>From</th><th>To</th><th>State</th><th></th></tr></thead>
                     <tbody>
                     @forelse($bookings as $booking)

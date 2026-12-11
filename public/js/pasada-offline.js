@@ -34,7 +34,14 @@
 
     function add(type, extra) {
         const current = trip();
-        if (!current) return;
+        if (!current) {
+            $('psd-trip').reportValidity();
+            return;
+        }
+        if (!$('psd-station').value) {
+            $('psd-station').reportValidity();
+            return;
+        }
         const queue = read();
         queue.push({ key: newKey(), type, trip_id: current.id, station_id: Number($('psd-station').value), at: new Date().toISOString(), ...extra });
         write(queue);
@@ -74,6 +81,7 @@
 
     function stations() {
         $('psd-station').textContent = '';
+        option($('psd-station'), '', 'Choose a station');
         (trip()?.stations ?? []).forEach((s) => option($('psd-station'), s.id, s.name));
         render();
     }
@@ -117,12 +125,15 @@
         }
     }
 
+    option($('psd-trip'), '', 'Choose a trip');
     trips.forEach((t) => option($('psd-trip'), t.id, t.label));
     $('psd-trip').addEventListener('change', stations);
     $('psd-sync').addEventListener('click', sync);
     $('psd-checkpoint').addEventListener('click', () => add('checkpoint', {}));
     $('psd-code-form').addEventListener('submit', (event) => {
         event.preventDefault();
+        if (!$('psd-trip').value) { $('psd-trip').reportValidity(); return; }
+        if (!$('psd-station').value) { $('psd-station').reportValidity(); return; }
         const code = $('psd-code').value.trim();
         if (code) add('board', { code: code.toUpperCase().startsWith('TKT-') ? code.toUpperCase() : code });
         $('psd-code').value = '';

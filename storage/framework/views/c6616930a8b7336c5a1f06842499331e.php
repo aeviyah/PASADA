@@ -1,1 +1,0 @@
-<?php echo $__env->make('partials.logout-others', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH C:\xampp\htdocs\pasada_db\storage\framework/views/5c78f35967332e088af234c8a216f888.blade.php ENDPATH**/ ?>

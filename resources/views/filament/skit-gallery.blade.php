@@ -66,8 +66,8 @@
                             </div>
                         </div>
                     </template>
-                    <div class="sk-group"><h4>Nickname</h4><input class="sk-text" maxlength="20" x-model="cfg.nickname" placeholder="e.g. Palm Runner"></div>
-                    <div class="sk-group"><h4>Decal text</h4><input class="sk-text" maxlength="20" x-model="cfg.decal" placeholder="Shown on the side"></div>
+                    <div class="sk-group"><h4>Nickname</h4><input class="sk-text" type="text" maxlength="20" pattern="[A-Za-z0-9 ]{0,20}" title="Use up to 20 letters, numbers, or spaces." autocomplete="off" x-model="cfg.nickname" placeholder="e.g. Palm Runner"></div>
+                    <div class="sk-group"><h4>Decal text</h4><input class="sk-text" type="text" maxlength="20" pattern="[A-Za-z0-9 ]{0,20}" title="Use up to 20 letters, numbers, or spaces." autocomplete="off" x-model="cfg.decal" placeholder="Shown on the side"></div>
                     <template x-if="canEdit"><div>
                         <button type="button" class="pb-btn" :disabled="busy" @click="publish()"><span x-text="busy ? 'Publishing…' : 'Publish this look'"></span></button>
                         <p x-show="saved" x-text="saved" role="status" style="margin-top:.6rem"></p>

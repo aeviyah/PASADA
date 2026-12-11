@@ -1,4 +1,4 @@
-<x-pasada.layout title="Fleet">
+<x-pasada.layout :title="__('pasada.fleet')">
     <section class="pz-sec" style="padding-top:40px">
         <div class="pz-head rv"><span class="pz-tag">Fleet</span><h2>{{ __('pasada.fleet_page.title') }}</h2><p>{{ __('pasada.fleet_page.lead') }}</p></div>
         <div class="pz-fleet-tools" data-fleet-tools role="group" aria-label="Filter fleet">

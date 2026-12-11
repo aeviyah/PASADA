@@ -31,14 +31,14 @@
                         </template></div>
                     </div>
                 </template>
-                <div class="sk-group"><h4>Nickname</h4><input class="sk-text" maxlength="20" x-model="cfg.nickname" placeholder="e.g. Palm Runner"></div>
-                <div class="sk-group"><h4>Decal text (letters, numbers, spaces)</h4><input class="sk-text" maxlength="20" x-model="cfg.decal" placeholder="Shown on the side"></div>
+                <div class="sk-group"><h4>Nickname</h4><input class="sk-text" type="text" maxlength="20" pattern="[A-Za-z0-9 ]{0,20}" title="Use up to 20 letters, numbers, or spaces." autocomplete="off" x-model="cfg.nickname" placeholder="e.g. Palm Runner"></div>
+                <div class="sk-group"><h4>Decal text (letters, numbers, spaces)</h4><input class="sk-text" type="text" maxlength="20" pattern="[A-Za-z0-9 ]{0,20}" title="Use up to 20 letters, numbers, or spaces." autocomplete="off" x-model="cfg.decal" placeholder="Shown on the side"></div>
                 <div class="sk-group"><h4>Photos (optional)</h4>{{ $this->form }}</div>
                 <div style="display:flex;gap:.6rem;flex-wrap:wrap">
                     <button type="button" class="fi-btn" :disabled="busy" @click="send(false)" style="padding:.55rem 1.1rem;border-radius:12px;font-weight:700;border:1px solid var(--gl-edge);background:var(--gl-card)">Save draft</button>
                     <button type="button" class="fi-btn fi-color-primary" :disabled="busy" @click="send(true)" style="padding:.55rem 1.1rem;border-radius:12px;font-weight:700;border:0;background:linear-gradient(135deg,var(--nt-leaf),var(--nt-sea));color:#fff"><span x-text="busy ? 'Sending…' : 'Submit for approval'"></span></button>
                 </div>
-                <p x-show="msg" x-text="msg" role="status" style="margin-top:.7rem"></p>
+                <p x-show="msg" x-text="msg" role="status" aria-live="polite" style="margin-top:.7rem"></p>
             </div>
         </div>
     </section>

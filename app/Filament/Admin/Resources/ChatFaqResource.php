@@ -22,8 +22,8 @@ class ChatFaqResource extends AdminResource
     {
         return $form->schema([
             Forms\Components\Select::make('audience')->options(['all' => 'All', 'passenger' => 'Passenger', 'driver' => 'Driver', 'admin' => 'Admin'])->required()->default('all'),
-            Forms\Components\TextInput::make('title')->required(), Forms\Components\Textarea::make('keywords')->helperText('Comma-separated, Tagalog/English/Taglish')->required(),
-            Forms\Components\Textarea::make('body')->required()->rows(4), Forms\Components\Toggle::make('is_active')->default(true),
+            Forms\Components\TextInput::make('title')->required()->maxLength(120), Forms\Components\Textarea::make('keywords')->helperText('Comma-separated, Tagalog/English/Taglish')->required()->maxLength(255),
+            Forms\Components\Textarea::make('body')->required()->rows(4)->maxLength(2000), Forms\Components\Toggle::make('is_active')->default(true),
         ]);
     }
 

@@ -1,5 +1,5 @@
 <x-filament-panels::page>
-    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:24px">
+    <div class="ticket-grid">
         @forelse($tickets as ['ticket' => $ticket, 'qr' => $qr])
             @php($booking = $ticket->rider->booking)
             <div wire:key="ticket-{{ $ticket->id }}">
@@ -19,7 +19,7 @@
                         </span>
                     </button>
                 </div>
-                <p style="text-align:center">
+                <p class="ticket-actions">
                     <x-export-buttons :pdf="route('print', ['ticket', $ticket->id, 'pdf'])" :docx="route('print', ['ticket', $ticket->id, 'docx'])" :xlsx="route('print', ['ticket', $ticket->id, 'xlsx'])" />
                 </p>
             </div>

@@ -22,7 +22,7 @@ class RouteResource extends AdminResource
         return $form->schema([
             Forms\Components\TextInput::make('code')->required()->unique(ignoreRecord: true)->maxLength(20),
             Forms\Components\TextInput::make('name')->required()->maxLength(120),
-            Forms\Components\Textarea::make('description')->columnSpanFull(),
+            Forms\Components\Textarea::make('description')->maxLength(2000)->columnSpanFull(),
             Forms\Components\Toggle::make('is_active')->default(true),
         ])->columns(2);
     }

@@ -33,6 +33,10 @@
   function summary(cfg, labels) {
     return ['material', 'canopy', 'tone', 'paint'].map(function (k) { var v = cfg[k]; return { k: k, v: v, sw: k === 'tone' ? TONE[v] : (k === 'paint' ? (PAINT[v] || MAT[cfg.material]) : null) }; });
   }
+  function validTextConfig(cfg) {
+    var valid = /^[A-Za-z0-9 ]{0,20}$/;
+    return valid.test(String(cfg.nickname || '')) && valid.test(String(cfg.decal || ''));
+  }
   window.PasadaSkit = { presets: PRESETS, svg: svg, DEF: DEF, TONE: TONE, PAINT: PAINT };
 
   /* Alpine component: pick a skit, tweak it live, (admin) publish it. */
@@ -52,7 +56,7 @@
       swatch: function (k, v) { return k === 'tone' ? TONE[v] : (k === 'paint' ? (PAINT[v] || MAT[this.cfg.material] || MAT.bamboo) : null); },
       view360: function () { var s = this.sel; if (!s || !window.PasadaViewer) return; PasadaViewer({ title: s.nick || s.code, sub: 'Fleet ' + s.fleet + ' · ' + s.status, svg: svg(this.cfg, { lit: s.lit }), capacity: s.capacity, occupied: 0, trigger: document.activeElement,
         facts: [['Status', s.status], ['Seats', s.capacity], ['Model', s.model || '-'], ['Fleet no.', s.fleet]] }); },
-      publish: function () { var self = this, s = this.sel; if (!s || !this.canEdit) return; this.busy = true;
+      publish: function () { var self = this, s = this.sel; if (!s || !this.canEdit) return; if (!validTextConfig(this.cfg)) { this.saved = 'Nickname and decal can use up to 20 letters, numbers, and spaces.'; return; } this.busy = true;
         this.$wire.saveLook(s.id, this.cfg).then(function (ok) { self.busy = false; if (ok) { s.config = Object.assign({}, self.cfg); self.saved = 'Published. Everyone sees this look now.'; } else self.saved = 'Could not save. Check the nickname and decal (letters and numbers only).'; }); }
     };
   };
@@ -68,7 +72,7 @@
       preset: function (p) { this.cfg = Object.assign({}, this.cfg, p.c); this.msg = ''; },
       reset: function () { this.cfg = Object.assign({}, this.start); this.msg = ''; },
       view360: function () { if (window.PasadaViewer) PasadaViewer({ title: this.cfg.nickname || this.code, sub: 'Fleet ' + this.fleet, svg: svg(this.cfg, { lit: this.lit }), capacity: this.capacity, occupied: 0, trigger: document.activeElement, facts: [['Skit', this.code], ['Seats', this.capacity]] }); },
-      send: function (submit) { var self = this; this.busy = true; this.$wire.submitLook(this.cfg, submit).then(function (ok) { self.busy = false; self.msg = ok ? (submit ? 'Sent to the admin for approval.' : 'Draft saved.') : 'Could not save. Nickname and decal: letters, numbers and spaces only.'; }); }
+      send: function (submit) { var self = this; if (!validTextConfig(this.cfg)) { this.msg = 'Nickname and decal can use up to 20 letters, numbers, and spaces.'; return; } this.busy = true; this.$wire.submitLook(this.cfg, submit).then(function (ok) { self.busy = false; self.msg = ok ? (submit ? 'Sent to the admin for approval.' : 'Draft saved.') : 'Could not save. Check the nickname and decal, then try again.'; }); }
     };
   };
 })();

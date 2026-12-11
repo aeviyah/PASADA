@@ -27,6 +27,15 @@ trait ManagesNotificationPreferences
 
     public function save(): void
     {
+        $rules = ['prefs' => ['required', 'array']];
+
+        foreach (NotificationService::EVENTS as $key => $label) {
+            $rules["prefs.{$key}.in_app"] = ['required', 'boolean'];
+            $rules["prefs.{$key}.email"] = ['required', 'boolean'];
+        }
+
+        $this->validate($rules);
+
         foreach ($this->prefs as $event => $p) {
             if (! array_key_exists($event, NotificationService::EVENTS)) {
                 continue;

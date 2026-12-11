@@ -9,7 +9,7 @@ use Filament\Support\Enums\MaxWidth;
 use Filament\View\PanelsRenderHook;
 use Illuminate\Support\Facades\Blade;
 
-/** One shared look for all three panels: PASADA red and black, dark default, animated rail scene. */
+/** Shared PASADA panel configuration for the blue and slate interface. */
 class MonochromeTheme
 {
     public static function apply(Panel $panel, string $name = 'PASADA'): Panel
@@ -20,12 +20,16 @@ class MonochromeTheme
             ->brandLogoHeight('2.25rem')
             ->favicon(asset('images/favicon.svg'))
             ->darkMode(true)
-            ->defaultThemeMode(ThemeMode::Dark)
+            ->defaultThemeMode(ThemeMode::Light)
             ->sidebarCollapsibleOnDesktop()
             ->maxContentWidth(MaxWidth::Full)
             ->colors([
-                'primary' => Color::Red, 'gray' => Color::Neutral, 'danger' => Color::Rose,
-                'success' => Color::Neutral, 'warning' => Color::Stone, 'info' => Color::Zinc,
+                'primary' => \App\Providers\Filament\MonochromeTheme::BLUE,
+                'gray' => \App\Providers\Filament\MonochromeTheme::SLATE,
+                'danger' => Color::Orange,
+                'success' => Color::Green,
+                'warning' => Color::Amber,
+                'info' => \App\Providers\Filament\MonochromeTheme::STEEL,
             ])
             ->renderHook(PanelsRenderHook::HEAD_END, fn () => view('filament.hooks.head')->render())
             ->renderHook(PanelsRenderHook::AUTH_LOGIN_FORM_BEFORE, fn () => view('filament.hooks.login')->render())

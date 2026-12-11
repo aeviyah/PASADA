@@ -85,6 +85,9 @@ class PublicController extends Controller
 
     public function track(Request $request)
     {
+        $request->validate([
+            'ref' => ['nullable', 'string', 'max:24', 'regex:/^(?:BKG|TRP)-\d{8}-\d+$/i'],
+        ]);
         $reference = strtoupper(trim((string) $request->query('ref')));
         $record = match (true) {
             str_starts_with($reference, 'BKG-') => Booking::with('histories')->where('reference', $reference)->first(),
@@ -97,12 +100,15 @@ class PublicController extends Controller
 
     public function verify(Request $request)
     {
+        $request->validate([
+            'ref' => ['nullable', 'string', 'max:24', 'regex:/^(?:TKT|RCT)-\d{8}-\d+$/i'],
+        ]);
         $reference = strtoupper(trim((string) $request->query('ref')));
         $result = null;
 
         if (str_starts_with($reference, 'TKT-') && $ticket = QrTicket::with('rider.booking.trip.route')->where('reference', $reference)->first()) {
             $trip = $ticket->rider->booking->trip;
-            $result = ['state' => $ticket->status->getLabel(), 'route' => $trip->route->name, 'date' => $trip->departs_at->format('M d, Y')];
+            $result = ['state' => $ticket->status->getLabel(), 'route' => $trip->route->name, 'date' => $trip->departs_at->translatedFormat('M d, Y')];
         }
 
         if (str_starts_with($reference, 'RCT-') && $receipt = Receipt::with('payment.booking.trip.route')->where('reference', $reference)->first()) {
@@ -110,7 +116,7 @@ class PublicController extends Controller
             $result = [
                 'state' => $booking->status->value === 'cancelled' ? 'Cancelled' : 'Valid',
                 'route' => $booking->trip->route->name,
-                'date' => $booking->trip->departs_at->format('M d, Y'),
+                'date' => $booking->trip->departs_at->translatedFormat('M d, Y'),
             ];
         }
 

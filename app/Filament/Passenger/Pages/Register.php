@@ -31,7 +31,8 @@ class Register extends BaseRegister
     {
         return TextInput::make('password')->label('Password')->password()->revealable()->required()
             ->rule(Password::min(12)->mixedCase()->numbers()->uncompromised())->same('passwordConfirmation')
-            ->dehydrateStateUsing(fn ($state) => $state);
+            ->dehydrateStateUsing(fn ($state) => $state)
+            ->helperText('Use at least 12 characters with uppercase, lowercase, and a number; avoid passwords in known data breaches.');
     }
 
     protected function getForms(): array

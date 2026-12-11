@@ -8,13 +8,15 @@
     $retry = in_array($code, ['419', '429', '500', '503', '422'], true);
 @endphp
 <!doctype html>
-<html lang="{{ app()->getLocale() === 'fil' ? 'fil' : 'en' }}" data-theme="{{ ($_COOKIE['pasada_theme'] ?? 'dark') === 'light' ? 'light' : 'dark' }}">
+<html lang="{{ app()->getLocale() === 'fil' ? 'fil' : 'en' }}" data-theme="{{ ($_COOKIE['pasada_theme'] ?? 'light') === 'dark' ? 'dark' : 'light' }}">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>{{ $code }} · {{ $title }} | PASADA</title>
 <link rel="icon" href="{{ asset('images/favicon.svg') }}">
 <link rel="stylesheet" href="{{ asset('css/pasada-blue.css') }}">
 <link rel="stylesheet" href="{{ asset('css/pasada-glass.css') }}">
+<link rel="stylesheet" href="{{ asset('css/pasada-polish.css') }}">
+<link rel="stylesheet" href="{{ asset('css/pasada-redesign.css') }}">
 <script src="{{ asset('js/pasada-prefs.js') }}"></script>
 </head>
 <body style="margin:0">

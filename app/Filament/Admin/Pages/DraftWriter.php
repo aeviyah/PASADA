@@ -32,11 +32,11 @@ class DraftWriter extends Page implements HasForms
     {
         return $form->schema([
             Forms\Components\Select::make('kind')->options(['advisory' => 'Service advisory', 'delay' => 'Delay notice', 'schedule' => 'Schedule announcement', 'sms' => 'SMS text'])->required(),
-            Forms\Components\TextInput::make('topic')->required()->maxLength(120),
-            Forms\Components\DatePicker::make('date'),
-            Forms\Components\Textarea::make('notes')->rows(2)->columnSpanFull(),
-            Forms\Components\TextInput::make('title')->maxLength(160)->columnSpanFull(),
-            Forms\Components\Textarea::make('body')->rows(6)->columnSpanFull(),
+            Forms\Components\TextInput::make('topic')->required()->minLength(2)->maxLength(120),
+            Forms\Components\DatePicker::make('date')->rules(['nullable', 'date']),
+            Forms\Components\Textarea::make('notes')->maxLength(500)->rows(2)->columnSpanFull(),
+            Forms\Components\TextInput::make('title')->minLength(3)->maxLength(160)->columnSpanFull(),
+            Forms\Components\Textarea::make('body')->minLength(3)->maxLength(2000)->rows(6)->columnSpanFull(),
         ])->columns(3)->statePath('data');
     }
 
@@ -60,11 +60,7 @@ class DraftWriter extends Page implements HasForms
     public function publish(): void
     {
         $d = $this->form->getState();
-        if (empty($d['title']) || empty($d['body'])) {
-            Notification::make()->title('Generate or write a draft first')->danger()->send();
-
-            return;
-        }
+        $this->validateDraftContent();
         Announcement::create(['title' => $d['title'], 'body' => $d['body'], 'kind' => $d['kind'] === 'sms' ? 'advisory' : $d['kind'], 'is_published' => true, 'published_at' => now(), 'created_by' => auth()->id()]);
         Notification::make()->title('Published to Announcements')->icon('heroicon-o-megaphone')->send();
     }
@@ -72,7 +68,16 @@ class DraftWriter extends Page implements HasForms
     public function export(string $format)
     {
         $d = $this->form->getState();
+        $this->validateDraftContent();
 
         return DocumentExporter::download($format, ['title' => $d['title'] ?? 'Draft', 'headings' => ['Text'], 'rows' => [[$d['body'] ?? '']], 'filename' => 'draft-'.now()->format('Ymd-His')]);
+    }
+
+    protected function validateDraftContent(): void
+    {
+        $this->validate([
+            'data.title' => ['required', 'string', 'min:3', 'max:160'],
+            'data.body' => ['required', 'string', 'min:3', 'max:2000'],
+        ]);
     }
 }

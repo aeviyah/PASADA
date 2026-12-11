@@ -60,7 +60,7 @@ class StationHallService
             'available' => $free,
             'departs_at' => $trip->departs_at?->toIso8601String(),
             'departs_label' => $trip->departs_at?->format('g:i A'),
-            'departs_date' => $trip->departs_at?->format('D, M j'),
+            'departs_date' => $trip->departs_at?->translatedFormat('D, M j'),
             'trip_status' => $status,
             'trip_status_label' => $trip->status?->getLabel() ?? $status,
             'availability' => $this->availability($status, $capacity, $free),

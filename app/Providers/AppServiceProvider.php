@@ -3,7 +3,6 @@
 namespace App\Providers;
 
 use App\Http\Middleware\SecurityHeaders;
-use App\Http\Middleware\SetLocale;
 use App\Listeners\RecordLogin;
 use Illuminate\Auth\Events\Failed;
 use Illuminate\Auth\Events\Login;
@@ -49,7 +48,6 @@ class AppServiceProvider extends ServiceProvider
         });
 
         $this->app['router']->pushMiddlewareToGroup('web', SecurityHeaders::class);
-        $this->app['router']->pushMiddlewareToGroup('web', SetLocale::class);
 
         Event::listen(Login::class, [RecordLogin::class, 'login']);
         Event::listen(Failed::class, [RecordLogin::class, 'failed']);
